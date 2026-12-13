@@ -78,3 +78,11 @@ db.orders.aggregate([
     }
   }
 ]);
+
+// Q8. Find embedded order items with zero or negative quantities.
+// Verified in Compass: $unwind items followed by $match on qty <= 0
+// returned no documents (0 items with non-positive quantities).
+db.orders.aggregate([
+  { $unwind: "$items" },
+  { $match: { "items.qty": { $lte: 0 } } }
+]);
