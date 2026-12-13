@@ -11,7 +11,7 @@ Field definitions below are based on the documents inspected in MongoDB Compass.
 | `city` | `Gurugram` | Customer city | String |
 | `sector` | `Sector 29` | Locality / sector | String |
 | `segment` | `Student` | Customer segment | String |
-| `signup_date` | `2026-05-26` | Registration date | Confirm exact BSON type |
+| `signup_date` | `ISODate('2026-05-26T00:00:00.000+00:00')` | Registration date | BSON Date (verified in Compass) |
 
 ## products
 
