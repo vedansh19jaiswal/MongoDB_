@@ -1,0 +1,21 @@
+# MongoDB validation outputs — RetailKart
+
+These are the results reported after running the corresponding checks in MongoDB Compass. Empty result sets are recorded as **0 matching documents**.
+
+| Check | Collection | Actual result |
+|---|---|---:|
+| Duplicate `_id` groups | `orders` | 0 duplicate groups |
+| `customer_id` field exists | `orders` | 1,485 documents |
+| `customer_id` is missing or null (Compass filter: `{ "customer_id": null }`) | `orders` | 0 documents |
+| `customer_id` is an empty string (Compass filter: `{ "customer_id": "" }`) | `orders` | 0 documents |
+
+## Interpretation
+
+- No duplicate order identifier groups were returned.
+- All 1,485 orders contain the `customer_id` field.
+- No orders were returned by the null/missing-value filter.
+- No orders were returned by the empty-string filter.
+
+## Validation note
+
+An earlier combined aggregation using an `$or` condition for missing, null, and empty `customer_id` values appeared to return 1,485 documents. This contradicted the separate Compass checks above, so that combined result is **not** recorded as a verified finding. The combined query should be rerun and inspected before relying on its output.
