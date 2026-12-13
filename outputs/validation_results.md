@@ -43,3 +43,11 @@ The Compass aggregation unwound `orders.items`, joined `items.product_id` to `pr
 | Embedded order items with missing, null, or empty `product_id` | 0 documents |
 
 The Compass aggregation unwound the `items` array and matched missing, null, or empty `items.product_id` values. No documents were returned.
+
+## Item quantity validation
+
+| Check | Actual result |
+|---|---:|
+| Embedded order items with quantity less than or equal to zero | 0 documents |
+
+The Compass aggregation unwound `items` and matched `items.qty <= 0`. No documents were returned.
