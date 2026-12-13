@@ -11,9 +11,7 @@ db.orders.aggregate([
 
 // Q2. Check that customer_id exists on orders.
 // Verified in Compass: 1,485 matching documents.
-db.orders.countDocuments({
-  customer_id: { $exists: true }
-});
+db.orders.countDocuments({ customer_id: { $exists: true } });
 
 // Q3. Find orders with missing or null customer_id.
 // Verified in Compass: no matching documents.
@@ -139,19 +137,13 @@ db.orders.aggregate([
           $map: {
             input: "$items",
             as: "item",
-            in: {
-              $multiply: ["$$item.qty", "$$item.unit_price"]
-            }
+            in: { $multiply: ["$$item.qty", "$$item.unit_price"] }
           }
         }
       }
     }
   },
-  {
-    $match: {
-      $expr: { $ne: ["$order_total", "$calculated_total"] }
-    }
-  }
+  { $match: { $expr: { $ne: ["$order_total", "$calculated_total"] } } }
 ]);
 
 // Q16. Find products where selling price exceeds MRP.
@@ -161,12 +153,25 @@ db.products.find({
 });
 
 // Q17. Find orders with missing or null delivery_minutes.
-// Verified in Compass: matching documents were returned; at least one
-// inspected document had delivery_minutes explicitly set to null.
-// Exact count has not yet been recorded.
+// Verified in Compass: 109 matching orders. At least one inspected
+// document had delivery_minutes explicitly set to null.
 db.orders.find({
   $or: [
     { delivery_minutes: { $exists: false } },
     { delivery_minutes: null }
   ]
 });
+
+// Q18. Count orders with missing or null delivery_minutes.
+// Verified in Compass: 109 orders.
+db.orders.aggregate([
+  {
+    $match: {
+      $or: [
+        { delivery_minutes: { $exists: false } },
+        { delivery_minutes: null }
+      ]
+    }
+  },
+  { $count: "total_affected_orders" }
+]);
