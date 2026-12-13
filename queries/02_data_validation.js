@@ -31,3 +31,18 @@ db.orders.find({
 // which conflicts with the individual checks above. Do not treat that
 // earlier combined result as a valid count. The separate checks above
 // are the verified results recorded for this run.
+
+// Q5. Find orders whose customer_id does not match customers._id.
+// Verified in Compass Aggregations: $lookup followed by $match
+// on customer_match == [] returned no documents (0 invalid references).
+db.orders.aggregate([
+  {
+    $lookup: {
+      from: "customers",
+      localField: "customer_id",
+      foreignField: "_id",
+      as: "customer_match"
+    }
+  },
+  { $match: { customer_match: { $eq: [] } } }
+]);
