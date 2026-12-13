@@ -94,3 +94,9 @@ db.orders.aggregate([
   { $unwind: "$items" },
   { $match: { "items.unit_price": { $lt: 0 } } }
 ]);
+
+// Q10. Find orders with negative order_total.
+// Verified in Compass: $match on order_total < 0 returned no documents.
+db.orders.find({
+  order_total: { $lt: 0 }
+});
