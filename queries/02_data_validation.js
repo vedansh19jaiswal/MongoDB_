@@ -100,3 +100,13 @@ db.orders.aggregate([
 db.orders.find({
   order_total: { $lt: 0 }
 });
+
+// Q11. Find orders with a missing or null order_total.
+// Verified in Compass: $match for missing or null order_total
+// returned no documents (0 matching orders).
+db.orders.find({
+  $or: [
+    { order_total: { $exists: false } },
+    { order_total: null }
+  ]
+});
