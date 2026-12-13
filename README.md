@@ -9,15 +9,23 @@ MongoDB assignment project using a retail / quick-commerce dataset.
 
 ## Repository contents
 - Root-level `*_raw.json` and `*_clean.json` files: source datasets currently committed.
-- `documentation/`: data dictionary, relationship design, and validation log.
+- `documentation/`: data dictionary, sample documents, relationship design, and validation log.
 - `queries/`: MongoDB commands used during the assignment.
 - `screenshots/`: evidence captured from MongoDB Compass.
-- `outputs/`: exported query outputs.
+- `outputs/`: recorded query outputs.
 
 ## Data model
 - Orders reference customers through `customer_id`.
 - Each order embeds an `items` array.
 - Each embedded item contains `product_id`, `qty`, and `unit_price`; `product_id` is intended to reference `products._id`.
+
+## Documentation
+- [Data dictionary](documentation/data_dictionary.md)
+- [Sample documents](documentation/sample_documents.md)
+- [Data relationships](documentation/relationships.md)
+- [Cleaning and validation log](documentation/cleaning_validation_log.md)
+- [Validation queries](queries/02_data_validation.js)
+- [Recorded validation outputs](outputs/validation_results.md)
 
 ## Reproducibility
 Import the cleaned JSON files into a MongoDB database named `BDA-k`, using collections named `customers`, `orders`, and `products`. The original raw files are retained for comparison.
