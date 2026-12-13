@@ -67,3 +67,11 @@ The Compass aggregation unwound `items` and matched `items.unit_price < 0`. No d
 | Orders with negative `order_total` | 0 documents |
 
 The Compass filter `{ "order_total": { "$lt": 0 } }` returned no documents.
+
+## Missing order total validation
+
+| Check | Actual result |
+|---|---:|
+| Orders with missing or null `order_total` | 0 documents |
+
+The Compass aggregation `$match` stage checked whether `order_total` was missing or null. No documents were returned.
