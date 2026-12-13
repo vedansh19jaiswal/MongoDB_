@@ -20,11 +20,11 @@ These are the results reported after running the corresponding checks in MongoDB
 | Products with missing, null, or empty `name` | `products` | 0 documents |
 | Orders with a total different from the sum of item subtotals | `orders` | 0 documents |
 | Products with `unit_price > mrp` | `products` | 0 documents |
-| Orders with missing or null `delivery_minutes` | `orders` | Matching documents found; at least one inspected document has the value `null`. Exact count not recorded. |
+| Orders with missing or null `delivery_minutes` | `orders` | **109 orders** |
 
 ## Delivery-time validation finding
 
-The Compass filter for missing or null `delivery_minutes` returned matching order documents. On inspection, the field was present with the explicit value `null` in at least one document. The exact number of affected orders has not yet been counted. This is recorded as a confirmed data-quality issue; no records have been modified.
+The Compass aggregation matched orders where `delivery_minutes` was missing or null, then counted the matches using `$count`. The reported result was **109 orders**. Inspection confirmed that at least one matching document contains `delivery_minutes: null`. Because the filter includes both missing and null values, the 109 matches should be described as missing-or-null, not all explicitly null. No records have been modified.
 
 ## Customer ID validation note
 
@@ -32,4 +32,4 @@ An earlier combined aggregation using an `$or` condition for missing, null, and 
 
 ## Interpretation
 
-The checks above found no duplicate order IDs, unmatched customer/product references, invalid item quantities, negative item prices, negative order totals, missing order totals, timestamp/name omissions, order-total reconciliation mismatches, or product selling prices above MRP. The delivery-time check did identify null values, so the dataset should not be described as entirely clean.
+The checks above found no duplicate order IDs, unmatched customer/product references, invalid item quantities, negative item prices, negative order totals, missing order totals, timestamp/name omissions, order-total reconciliation mismatches, or product selling prices above MRP. The delivery-time check identified 109 orders with missing or null delivery-time values, so the dataset should not be described as entirely clean.
