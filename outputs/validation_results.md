@@ -51,3 +51,11 @@ The Compass aggregation unwound the `items` array and matched missing, null, or 
 | Embedded order items with quantity less than or equal to zero | 0 documents |
 
 The Compass aggregation unwound `items` and matched `items.qty <= 0`. No documents were returned.
+
+## Order item unit-price validation
+
+| Check | Actual result |
+|---|---:|
+| Embedded order items with negative `unit_price` | 0 documents |
+
+The Compass aggregation unwound `items` and matched `items.unit_price < 0`. No documents were returned.
