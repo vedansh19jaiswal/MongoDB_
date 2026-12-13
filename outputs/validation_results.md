@@ -19,3 +19,11 @@ These are the results reported after running the corresponding checks in MongoDB
 ## Validation note
 
 An earlier combined aggregation using an `$or` condition for missing, null, and empty `customer_id` values appeared to return 1,485 documents. This contradicted the separate Compass checks above, so that combined result is **not** recorded as a verified finding. The combined query should be rerun and inspected before relying on its output.
+
+## Customer reference integrity
+
+| Check | Actual result |
+|---|---:|
+| Orders with no matching customer document (via `$lookup`) | 0 documents |
+
+The Compass aggregation joined `orders.customer_id` to `customers._id`, then filtered for empty `customer_match` arrays. The final pipeline returned no documents, indicating no unmatched customer references were found in this check.
