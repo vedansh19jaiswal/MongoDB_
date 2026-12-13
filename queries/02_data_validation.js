@@ -62,3 +62,19 @@ db.orders.aggregate([
   },
   { $match: { product_match: { $eq: [] } } }
 ]);
+
+// Q7. Find embedded order items with missing, null, or empty product_id.
+// Verified in Compass: $unwind items followed by this $match
+// returned no documents (0 items with missing product_id).
+db.orders.aggregate([
+  { $unwind: "$items" },
+  {
+    $match: {
+      $or: [
+        { "items.product_id": { $exists: false } },
+        { "items.product_id": null },
+        { "items.product_id": "" }
+      ]
+    }
+  }
+]);
