@@ -59,3 +59,11 @@ The Compass aggregation unwound `items` and matched `items.qty <= 0`. No documen
 | Embedded order items with negative `unit_price` | 0 documents |
 
 The Compass aggregation unwound `items` and matched `items.unit_price < 0`. No documents were returned.
+
+## Order total validation
+
+| Check | Actual result |
+|---|---:|
+| Orders with negative `order_total` | 0 documents |
+
+The Compass filter `{ "order_total": { "$lt": 0 } }` returned no documents.
