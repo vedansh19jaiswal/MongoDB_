@@ -121,3 +121,14 @@ db.orders.find({
     { order_ts: "" }
   ]
 });
+
+// Q13. Find customers with a missing, null, or empty name.
+// Verified in Compass: $match for missing/null/empty name
+// returned no documents (0 matching customers).
+db.customers.find({
+  $or: [
+    { name: { $exists: false } },
+    { name: null },
+    { name: "" }
+  ]
+});
