@@ -143,3 +143,32 @@ db.products.find({
     { name: "" }
   ]
 });
+
+// Q15. Find orders where order_total differs from the sum of
+// (items.qty * items.unit_price) across embedded order items.
+// Verified in Compass: $addFields calculated_total + $match $expr $ne
+// returned no documents (0 mismatched orders).
+db.orders.aggregate([
+  {
+    $addFields: {
+      calculated_total: {
+        $sum: {
+          $map: {
+            input: "$items",
+            as: "item",
+            in: {
+              $multiply: ["$$item.qty", "$$item.unit_price"]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    $match: {
+      $expr: {
+        $ne: ["$order_total", "$calculated_total"]
+      }
+    }
+  }
+]);
