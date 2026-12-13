@@ -1,0 +1,282 @@
+[
+ {
+  "_id": "P001",
+  "name": "Milk 500ml",
+  "category": "Dairy",
+  "unit_price": 28,
+  "mrp": 31
+ },
+ {
+  "_id": "P002",
+  "name": "Curd 400g",
+  "category": "Dairy",
+  "unit_price": 76,
+  "mrp": 84
+ },
+ {
+  "_id": "P003",
+  "name": "Paneer 200g",
+  "category": "Dairy",
+  "unit_price": 49,
+  "mrp": 54
+ },
+ {
+  "_id": "P004",
+  "name": "Butter 100g",
+  "category": "Dairy",
+  "unit_price": 284,
+  "mrp": 312
+ },
+ {
+  "_id": "P005",
+  "name": "Cheese slices",
+  "category": "Dairy",
+  "unit_price": 146,
+  "mrp": 161
+ },
+ {
+  "_id": "P006",
+  "name": "Chips 52g",
+  "category": "Snacks",
+  "unit_price": 31,
+  "mrp": 34
+ },
+ {
+  "_id": "P007",
+  "name": "Namkeen 200g",
+  "category": "Snacks",
+  "unit_price": 354,
+  "mrp": 389
+ },
+ {
+  "_id": "P008",
+  "name": "Biscuits 150g",
+  "category": "Snacks",
+  "unit_price": 299,
+  "mrp": 329
+ },
+ {
+  "_id": "P009",
+  "name": "Popcorn 90g",
+  "category": "Snacks",
+  "unit_price": 329,
+  "mrp": 362
+ },
+ {
+  "_id": "P010",
+  "name": "Cookies 120g",
+  "category": "Snacks",
+  "unit_price": 259,
+  "mrp": 285
+ },
+ {
+  "_id": "P011",
+  "name": "Cola 750ml",
+  "category": "Beverages",
+  "unit_price": 22,
+  "mrp": 24
+ },
+ {
+  "_id": "P012",
+  "name": "Orange juice 1L",
+  "category": "Beverages",
+  "unit_price": 49,
+  "mrp": 54
+ },
+ {
+  "_id": "P013",
+  "name": "Cold coffee 200ml",
+  "category": "Beverages",
+  "unit_price": 109,
+  "mrp": 120
+ },
+ {
+  "_id": "P014",
+  "name": "Energy drink 250ml",
+  "category": "Beverages",
+  "unit_price": 71,
+  "mrp": 78
+ },
+ {
+  "_id": "P015",
+  "name": "Iced tea 500ml",
+  "category": "Beverages",
+  "unit_price": 101,
+  "mrp": 111
+ },
+ {
+  "_id": "P016",
+  "name": "Tomato 500g",
+  "category": "Fresh Produce",
+  "unit_price": 151,
+  "mrp": 166
+ },
+ {
+  "_id": "P017",
+  "name": "Onion 1kg",
+  "category": "Fresh Produce",
+  "unit_price": 125,
+  "mrp": 138
+ },
+ {
+  "_id": "P018",
+  "name": "Potato 1kg",
+  "category": "Fresh Produce",
+  "unit_price": 22,
+  "mrp": 24
+ },
+ {
+  "_id": "P019",
+  "name": "Banana 6pc",
+  "category": "Fresh Produce",
+  "unit_price": 289,
+  "mrp": 318
+ },
+ {
+  "_id": "P020",
+  "name": "Spinach 250g",
+  "category": "Fresh Produce",
+  "unit_price": 150,
+  "mrp": 165
+ },
+ {
+  "_id": "P021",
+  "name": "Atta 5kg",
+  "category": "Staples",
+  "unit_price": 96,
+  "mrp": 106
+ },
+ {
+  "_id": "P022",
+  "name": "Rice 1kg",
+  "category": "Staples",
+  "unit_price": 554,
+  "mrp": 609
+ },
+ {
+  "_id": "P023",
+  "name": "Toor dal 1kg",
+  "category": "Staples",
+  "unit_price": 124,
+  "mrp": 136
+ },
+ {
+  "_id": "P024",
+  "name": "Sugar 1kg",
+  "category": "Staples",
+  "unit_price": 29,
+  "mrp": 32
+ },
+ {
+  "_id": "P025",
+  "name": "Cooking oil 1L",
+  "category": "Staples",
+  "unit_price": 67,
+  "mrp": 74
+ },
+ {
+  "_id": "P026",
+  "name": "Shampoo 180ml",
+  "category": "Personal Care",
+  "unit_price": 40,
+  "mrp": 44
+ },
+ {
+  "_id": "P027",
+  "name": "Soap 3pk",
+  "category": "Personal Care",
+  "unit_price": 33,
+  "mrp": 36
+ },
+ {
+  "_id": "P028",
+  "name": "Toothpaste 150g",
+  "category": "Personal Care",
+  "unit_price": 264,
+  "mrp": 290
+ },
+ {
+  "_id": "P029",
+  "name": "Face wash 100ml",
+  "category": "Personal Care",
+  "unit_price": 104,
+  "mrp": 114
+ },
+ {
+  "_id": "P030",
+  "name": "Deodorant 150ml",
+  "category": "Personal Care",
+  "unit_price": 106,
+  "mrp": 117
+ },
+ {
+  "_id": "P031",
+  "name": "Detergent 1kg",
+  "category": "Household",
+  "unit_price": 92,
+  "mrp": 101
+ },
+ {
+  "_id": "P032",
+  "name": "Dishwash 500ml",
+  "category": "Household",
+  "unit_price": 37,
+  "mrp": 41
+ },
+ {
+  "_id": "P033",
+  "name": "Floor cleaner 1L",
+  "category": "Household",
+  "unit_price": 46,
+  "mrp": 51
+ },
+ {
+  "_id": "P034",
+  "name": "Garbage bags 30pc",
+  "category": "Household",
+  "unit_price": 52,
+  "mrp": 57
+ },
+ {
+  "_id": "P035",
+  "name": "Tissue 4pk",
+  "category": "Household",
+  "unit_price": 163,
+  "mrp": 179
+ },
+ {
+  "_id": "P036",
+  "name": "Ice cream 500ml",
+  "category": "Frozen",
+  "unit_price": 302,
+  "mrp": 332
+ },
+ {
+  "_id": "P037",
+  "name": "Frozen peas 500g",
+  "category": "Frozen",
+  "unit_price": 136,
+  "mrp": 150
+ },
+ {
+  "_id": "P038",
+  "name": "Nuggets 400g",
+  "category": "Frozen",
+  "unit_price": 18,
+  "mrp": 20
+ },
+ {
+  "_id": "P039",
+  "name": "Fries 420g",
+  "category": "Frozen",
+  "unit_price": 22,
+  "mrp": 24
+ },
+ {
+  "_id": "P040",
+  "name": "Momos 10pc",
+  "category": "Frozen",
+  "unit_price": 163,
+  "mrp": 179
+ }
+]

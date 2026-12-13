@@ -1,0 +1,1602 @@
+[
+ {
+  "_id": "C001",
+  "name": "Customer 001",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Student",
+  "signup_date": "2026-05-26"
+ },
+ {
+  "_id": "C002",
+  "name": "Customer 002",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-05-08"
+ },
+ {
+  "_id": "C003",
+  "name": "Customer 003",
+  "city": "Gurgaon",
+  "sector": "Sohna Road",
+  "segment": "Student",
+  "signup_date": "2026-06-14"
+ },
+ {
+  "_id": "C004",
+  "name": "Customer 004",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-02-05"
+ },
+ {
+  "_id": "C005",
+  "name": "Customer 005",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Premium",
+  "signup_date": "2026-05-18"
+ },
+ {
+  "_id": "C006",
+  "name": "Customer 006",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Premium",
+  "signup_date": "2026-04-20"
+ },
+ {
+  "_id": "C007",
+  "name": "Customer 007",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-02-05"
+ },
+ {
+  "_id": "C008",
+  "name": "Customer 008",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-01-13"
+ },
+ {
+  "_id": "C009",
+  "name": "Customer 009",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-02-10"
+ },
+ {
+  "_id": "C010",
+  "name": "Customer 010",
+  "city": "gurgaon ",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-04-09"
+ },
+ {
+  "_id": "C011",
+  "name": "Customer 011",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-04-30"
+ },
+ {
+  "_id": "C012",
+  "name": "Customer 012",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Student",
+  "signup_date": "2026-08-09"
+ },
+ {
+  "_id": "C013",
+  "name": "Customer 013",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Premium",
+  "signup_date": "2026-01-30"
+ },
+ {
+  "_id": "C014",
+  "name": "Customer 014",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Premium",
+  "signup_date": "2026-03-29"
+ },
+ {
+  "_id": "C015",
+  "name": "Customer 015",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-02-10"
+ },
+ {
+  "_id": "C016",
+  "name": "Customer 016",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-07-04"
+ },
+ {
+  "_id": "C017",
+  "name": "Customer 017",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Student",
+  "signup_date": "2026-07-15"
+ },
+ {
+  "_id": "C018",
+  "name": "Customer 018",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Regular",
+  "signup_date": "2026-01-28"
+ },
+ {
+  "_id": "C019",
+  "name": "Customer 019",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Student",
+  "signup_date": "2026-05-10"
+ },
+ {
+  "_id": "C020",
+  "name": "Customer 020",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-07-15"
+ },
+ {
+  "_id": "C021",
+  "name": "Customer 021",
+  "city": null,
+  "sector": "Sector 56",
+  "segment": "Regular",
+  "signup_date": "2026-07-19"
+ },
+ {
+  "_id": "C022",
+  "name": "Customer 022",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Regular",
+  "signup_date": "2026-05-06"
+ },
+ {
+  "_id": "C023",
+  "name": "Customer 023",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Regular",
+  "signup_date": "2026-04-03"
+ },
+ {
+  "_id": "C024",
+  "name": "Customer 024",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-03-03"
+ },
+ {
+  "_id": "C025",
+  "name": "Customer 025",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-05-05"
+ },
+ {
+  "_id": "C026",
+  "name": "Customer 026",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Student",
+  "signup_date": "2026-05-17"
+ },
+ {
+  "_id": "C027",
+  "name": "Customer 027",
+  "city": null,
+  "sector": "Sector 56",
+  "segment": "Regular",
+  "signup_date": "2026-05-02"
+ },
+ {
+  "_id": "C028",
+  "name": "Customer 028",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Regular",
+  "signup_date": "2026-08-12"
+ },
+ {
+  "_id": "C029",
+  "name": "Customer 029",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Student",
+  "signup_date": "2026-08-26"
+ },
+ {
+  "_id": "C030",
+  "name": "Customer 030",
+  "city": "gurgaon ",
+  "sector": "Sector 29",
+  "segment": "Premium",
+  "signup_date": "2026-04-13"
+ },
+ {
+  "_id": "C031",
+  "name": "Customer 031",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-05-13"
+ },
+ {
+  "_id": "C032",
+  "name": "Customer 032",
+  "city": "Gurgaon",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-02-27"
+ },
+ {
+  "_id": "C033",
+  "name": "Customer 033",
+  "city": "gurgaon ",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-05-31"
+ },
+ {
+  "_id": "C034",
+  "name": "Customer 034",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-01-02"
+ },
+ {
+  "_id": "C035",
+  "name": "Customer 035",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Premium",
+  "signup_date": "2026-01-16"
+ },
+ {
+  "_id": "C036",
+  "name": "Customer 036",
+  "city": null,
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-01-09"
+ },
+ {
+  "_id": "C037",
+  "name": "Customer 037",
+  "city": "gurgaon ",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-03-02"
+ },
+ {
+  "_id": "C038",
+  "name": "Customer 038",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Premium",
+  "signup_date": "2026-02-24"
+ },
+ {
+  "_id": "C039",
+  "name": "Customer 039",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Premium",
+  "signup_date": "2026-08-14"
+ },
+ {
+  "_id": "C040",
+  "name": "Customer 040",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-05-02"
+ },
+ {
+  "_id": "C041",
+  "name": "Customer 041",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-01-25"
+ },
+ {
+  "_id": "C042",
+  "name": "Customer 042",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-04-16"
+ },
+ {
+  "_id": "C043",
+  "name": "Customer 043",
+  "city": null,
+  "sector": "Sector 49",
+  "segment": "Student",
+  "signup_date": "2026-01-14"
+ },
+ {
+  "_id": "C044",
+  "name": "Customer 044",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-07-06"
+ },
+ {
+  "_id": "C045",
+  "name": "Customer 045",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Student",
+  "signup_date": "2026-01-28"
+ },
+ {
+  "_id": "C046",
+  "name": "Customer 046",
+  "city": "gurgaon ",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-05-18"
+ },
+ {
+  "_id": "C047",
+  "name": "Customer 047",
+  "city": "Gurgaon",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-02-16"
+ },
+ {
+  "_id": "C048",
+  "name": "Customer 048",
+  "city": "Gurgaon",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-08-12"
+ },
+ {
+  "_id": "C049",
+  "name": "Customer 049",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-08-09"
+ },
+ {
+  "_id": "C050",
+  "name": "Customer 050",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-05-19"
+ },
+ {
+  "_id": "C051",
+  "name": "Customer 051",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Student",
+  "signup_date": "2026-08-26"
+ },
+ {
+  "_id": "C052",
+  "name": "Customer 052",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-05-05"
+ },
+ {
+  "_id": "C053",
+  "name": "Customer 053",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-04-13"
+ },
+ {
+  "_id": "C054",
+  "name": "Customer 054",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Regular",
+  "signup_date": "2026-01-01"
+ },
+ {
+  "_id": "C055",
+  "name": "Customer 055",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-07-20"
+ },
+ {
+  "_id": "C056",
+  "name": "Customer 056",
+  "city": null,
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-06-28"
+ },
+ {
+  "_id": "C057",
+  "name": "Customer 057",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-03-17"
+ },
+ {
+  "_id": "C058",
+  "name": "Customer 058",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Student",
+  "signup_date": "2026-05-29"
+ },
+ {
+  "_id": "C059",
+  "name": "Customer 059",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Premium",
+  "signup_date": "2026-01-15"
+ },
+ {
+  "_id": "C060",
+  "name": "Customer 060",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Regular",
+  "signup_date": "2026-05-09"
+ },
+ {
+  "_id": "C061",
+  "name": "Customer 061",
+  "city": "Gurgaon",
+  "sector": "Sector 56",
+  "segment": "Regular",
+  "signup_date": "2026-05-11"
+ },
+ {
+  "_id": "C062",
+  "name": "Customer 062",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Student",
+  "signup_date": "2026-01-18"
+ },
+ {
+  "_id": "C063",
+  "name": "Customer 063",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Premium",
+  "signup_date": "2026-03-02"
+ },
+ {
+  "_id": "C064",
+  "name": "Customer 064",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-08-16"
+ },
+ {
+  "_id": "C065",
+  "name": "Customer 065",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-01-11"
+ },
+ {
+  "_id": "C066",
+  "name": "Customer 066",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-05-30"
+ },
+ {
+  "_id": "C067",
+  "name": "Customer 067",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Student",
+  "signup_date": "2026-02-22"
+ },
+ {
+  "_id": "C068",
+  "name": "Customer 068",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-04-12"
+ },
+ {
+  "_id": "C069",
+  "name": "Customer 069",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Premium",
+  "signup_date": "2026-03-18"
+ },
+ {
+  "_id": "C070",
+  "name": "Customer 070",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-07-12"
+ },
+ {
+  "_id": "C071",
+  "name": "Customer 071",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-06-09"
+ },
+ {
+  "_id": "C072",
+  "name": "Customer 072",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-02-24"
+ },
+ {
+  "_id": "C073",
+  "name": "Customer 073",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-03-31"
+ },
+ {
+  "_id": "C074",
+  "name": "Customer 074",
+  "city": null,
+  "sector": "Sector 45",
+  "segment": "Student",
+  "signup_date": "2026-04-05"
+ },
+ {
+  "_id": "C075",
+  "name": "Customer 075",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-08-02"
+ },
+ {
+  "_id": "C076",
+  "name": "Customer 076",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Premium",
+  "signup_date": "2026-07-26"
+ },
+ {
+  "_id": "C077",
+  "name": "Customer 077",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Premium",
+  "signup_date": "2026-05-22"
+ },
+ {
+  "_id": "C078",
+  "name": "Customer 078",
+  "city": "gurgaon ",
+  "sector": "DLF Phase 3",
+  "segment": "Student",
+  "signup_date": "2026-01-27"
+ },
+ {
+  "_id": "C079",
+  "name": "Customer 079",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Regular",
+  "signup_date": "2026-08-16"
+ },
+ {
+  "_id": "C080",
+  "name": "Customer 080",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Premium",
+  "signup_date": "2026-02-09"
+ },
+ {
+  "_id": "C081",
+  "name": "Customer 081",
+  "city": "GURUGRAM",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-02-23"
+ },
+ {
+  "_id": "C082",
+  "name": "Customer 082",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-06-12"
+ },
+ {
+  "_id": "C083",
+  "name": "Customer 083",
+  "city": "GURUGRAM",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-03-06"
+ },
+ {
+  "_id": "C084",
+  "name": "Customer 084",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Regular",
+  "signup_date": "2026-04-19"
+ },
+ {
+  "_id": "C085",
+  "name": "Customer 085",
+  "city": "gurgaon ",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-03-27"
+ },
+ {
+  "_id": "C086",
+  "name": "Customer 086",
+  "city": null,
+  "sector": "Sector 56",
+  "segment": "Premium",
+  "signup_date": "2026-03-09"
+ },
+ {
+  "_id": "C087",
+  "name": "Customer 087",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Premium",
+  "signup_date": "2026-05-22"
+ },
+ {
+  "_id": "C088",
+  "name": "Customer 088",
+  "city": "GURUGRAM",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-01-29"
+ },
+ {
+  "_id": "C089",
+  "name": "Customer 089",
+  "city": "gurgaon ",
+  "sector": "Sector 45",
+  "segment": "Student",
+  "signup_date": "2026-06-26"
+ },
+ {
+  "_id": "C090",
+  "name": "Customer 090",
+  "city": null,
+  "sector": "Sector 56",
+  "segment": "Regular",
+  "signup_date": "2026-08-02"
+ },
+ {
+  "_id": "C091",
+  "name": "Customer 091",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-02-07"
+ },
+ {
+  "_id": "C092",
+  "name": "Customer 092",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-03-20"
+ },
+ {
+  "_id": "C093",
+  "name": "Customer 093",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Student",
+  "signup_date": "2026-07-23"
+ },
+ {
+  "_id": "C094",
+  "name": "Customer 094",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Student",
+  "signup_date": "2026-02-23"
+ },
+ {
+  "_id": "C095",
+  "name": "Customer 095",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Premium",
+  "signup_date": "2026-04-01"
+ },
+ {
+  "_id": "C096",
+  "name": "Customer 096",
+  "city": "gurgaon ",
+  "sector": "Sohna Road",
+  "segment": "Student",
+  "signup_date": "2026-07-11"
+ },
+ {
+  "_id": "C097",
+  "name": "Customer 097",
+  "city": "gurgaon ",
+  "sector": "Sector 56",
+  "segment": "Student",
+  "signup_date": "2026-03-02"
+ },
+ {
+  "_id": "C098",
+  "name": "Customer 098",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Student",
+  "signup_date": "2026-07-27"
+ },
+ {
+  "_id": "C099",
+  "name": "Customer 099",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Student",
+  "signup_date": "2026-01-07"
+ },
+ {
+  "_id": "C100",
+  "name": "Customer 100",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Premium",
+  "signup_date": "2026-03-27"
+ },
+ {
+  "_id": "C101",
+  "name": "Customer 101",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Student",
+  "signup_date": "2026-08-10"
+ },
+ {
+  "_id": "C102",
+  "name": "Customer 102",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-07-21"
+ },
+ {
+  "_id": "C103",
+  "name": "Customer 103",
+  "city": "gurgaon ",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-01-10"
+ },
+ {
+  "_id": "C104",
+  "name": "Customer 104",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-07-29"
+ },
+ {
+  "_id": "C105",
+  "name": "Customer 105",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-07-30"
+ },
+ {
+  "_id": "C106",
+  "name": "Customer 106",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-06-18"
+ },
+ {
+  "_id": "C107",
+  "name": "Customer 107",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-03-13"
+ },
+ {
+  "_id": "C108",
+  "name": "Customer 108",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Student",
+  "signup_date": "2026-03-13"
+ },
+ {
+  "_id": "C109",
+  "name": "Customer 109",
+  "city": "GURUGRAM",
+  "sector": "Golf Course Road",
+  "segment": "Premium",
+  "signup_date": "2026-04-13"
+ },
+ {
+  "_id": "C110",
+  "name": "Customer 110",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Student",
+  "signup_date": "2026-01-30"
+ },
+ {
+  "_id": "C111",
+  "name": "Customer 111",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-09-04"
+ },
+ {
+  "_id": "C112",
+  "name": "Customer 112",
+  "city": "gurgaon ",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-06-02"
+ },
+ {
+  "_id": "C113",
+  "name": "Customer 113",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-07-21"
+ },
+ {
+  "_id": "C114",
+  "name": "Customer 114",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-05-11"
+ },
+ {
+  "_id": "C115",
+  "name": "Customer 115",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-05-28"
+ },
+ {
+  "_id": "C116",
+  "name": "Customer 116",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-07-01"
+ },
+ {
+  "_id": "C117",
+  "name": "Customer 117",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-08-25"
+ },
+ {
+  "_id": "C118",
+  "name": "Customer 118",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-01-18"
+ },
+ {
+  "_id": "C119",
+  "name": "Customer 119",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Premium",
+  "signup_date": "2026-06-19"
+ },
+ {
+  "_id": "C120",
+  "name": "Customer 120",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Premium",
+  "signup_date": "2026-03-18"
+ },
+ {
+  "_id": "C121",
+  "name": "Customer 121",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Premium",
+  "signup_date": "2026-03-25"
+ },
+ {
+  "_id": "C122",
+  "name": "Customer 122",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Premium",
+  "signup_date": "2026-05-22"
+ },
+ {
+  "_id": "C123",
+  "name": "Customer 123",
+  "city": "GURUGRAM",
+  "sector": "Sector 56",
+  "segment": "Regular",
+  "signup_date": "2026-06-20"
+ },
+ {
+  "_id": "C124",
+  "name": "Customer 124",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Premium",
+  "signup_date": "2026-08-20"
+ },
+ {
+  "_id": "C125",
+  "name": "Customer 125",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Premium",
+  "signup_date": "2026-03-19"
+ },
+ {
+  "_id": "C126",
+  "name": "Customer 126",
+  "city": null,
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-01-01"
+ },
+ {
+  "_id": "C127",
+  "name": "Customer 127",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-04-21"
+ },
+ {
+  "_id": "C128",
+  "name": "Customer 128",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-04-24"
+ },
+ {
+  "_id": "C129",
+  "name": "Customer 129",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-07-23"
+ },
+ {
+  "_id": "C130",
+  "name": "Customer 130",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Premium",
+  "signup_date": "2026-03-14"
+ },
+ {
+  "_id": "C131",
+  "name": "Customer 131",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-09-01"
+ },
+ {
+  "_id": "C132",
+  "name": "Customer 132",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Premium",
+  "signup_date": "2026-02-27"
+ },
+ {
+  "_id": "C133",
+  "name": "Customer 133",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-01-12"
+ },
+ {
+  "_id": "C134",
+  "name": "Customer 134",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Student",
+  "signup_date": "2026-06-06"
+ },
+ {
+  "_id": "C135",
+  "name": "Customer 135",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-08-15"
+ },
+ {
+  "_id": "C136",
+  "name": "Customer 136",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Premium",
+  "signup_date": "2026-04-09"
+ },
+ {
+  "_id": "C137",
+  "name": "Customer 137",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-02-07"
+ },
+ {
+  "_id": "C138",
+  "name": "Customer 138",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Student",
+  "signup_date": "2026-08-09"
+ },
+ {
+  "_id": "C139",
+  "name": "Customer 139",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Premium",
+  "signup_date": "2026-02-26"
+ },
+ {
+  "_id": "C140",
+  "name": "Customer 140",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Student",
+  "signup_date": "2026-06-28"
+ },
+ {
+  "_id": "C141",
+  "name": "Customer 141",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-03-05"
+ },
+ {
+  "_id": "C142",
+  "name": "Customer 142",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-07-25"
+ },
+ {
+  "_id": "C143",
+  "name": "Customer 143",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Premium",
+  "signup_date": "2026-05-24"
+ },
+ {
+  "_id": "C144",
+  "name": "Customer 144",
+  "city": "GURUGRAM",
+  "sector": "Golf Course Road",
+  "segment": "Student",
+  "signup_date": "2026-08-17"
+ },
+ {
+  "_id": "C145",
+  "name": "Customer 145",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Premium",
+  "signup_date": "2026-07-04"
+ },
+ {
+  "_id": "C146",
+  "name": "Customer 146",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Student",
+  "signup_date": "2026-05-21"
+ },
+ {
+  "_id": "C147",
+  "name": "Customer 147",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Student",
+  "signup_date": "2026-07-10"
+ },
+ {
+  "_id": "C148",
+  "name": "Customer 148",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-07-12"
+ },
+ {
+  "_id": "C149",
+  "name": "Customer 149",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Student",
+  "signup_date": "2026-03-12"
+ },
+ {
+  "_id": "C150",
+  "name": "Customer 150",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Premium",
+  "signup_date": "2026-03-12"
+ },
+ {
+  "_id": "C151",
+  "name": "Customer 151",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-03-15"
+ },
+ {
+  "_id": "C152",
+  "name": "Customer 152",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-03-23"
+ },
+ {
+  "_id": "C153",
+  "name": "Customer 153",
+  "city": null,
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-03-01"
+ },
+ {
+  "_id": "C154",
+  "name": "Customer 154",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Premium",
+  "signup_date": "2026-06-30"
+ },
+ {
+  "_id": "C155",
+  "name": "Customer 155",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-04-15"
+ },
+ {
+  "_id": "C156",
+  "name": "Customer 156",
+  "city": "GURUGRAM",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-04-17"
+ },
+ {
+  "_id": "C157",
+  "name": "Customer 157",
+  "city": "GURUGRAM",
+  "sector": "Sector 38",
+  "segment": "Regular",
+  "signup_date": "2026-04-18"
+ },
+ {
+  "_id": "C158",
+  "name": "Customer 158",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Student",
+  "signup_date": "2026-05-30"
+ },
+ {
+  "_id": "C159",
+  "name": "Customer 159",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Student",
+  "signup_date": "2026-07-15"
+ },
+ {
+  "_id": "C160",
+  "name": "Customer 160",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-08-30"
+ },
+ {
+  "_id": "C161",
+  "name": "Customer 161",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-04-10"
+ },
+ {
+  "_id": "C162",
+  "name": "Customer 162",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-07-08"
+ },
+ {
+  "_id": "C163",
+  "name": "Customer 163",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-03-11"
+ },
+ {
+  "_id": "C164",
+  "name": "Customer 164",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-04-10"
+ },
+ {
+  "_id": "C165",
+  "name": "Customer 165",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Premium",
+  "signup_date": "2026-07-24"
+ },
+ {
+  "_id": "C166",
+  "name": "Customer 166",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Premium",
+  "signup_date": "2026-08-04"
+ },
+ {
+  "_id": "C167",
+  "name": "Customer 167",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Student",
+  "signup_date": "2026-06-09"
+ },
+ {
+  "_id": "C168",
+  "name": "Customer 168",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Student",
+  "signup_date": "2026-06-01"
+ },
+ {
+  "_id": "C169",
+  "name": "Customer 169",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Regular",
+  "signup_date": "2026-04-20"
+ },
+ {
+  "_id": "C170",
+  "name": "Customer 170",
+  "city": "Gurugram",
+  "sector": "Sector 56",
+  "segment": "Student",
+  "signup_date": "2026-02-16"
+ },
+ {
+  "_id": "C171",
+  "name": "Customer 171",
+  "city": "Gurgaon",
+  "sector": "Sector 38",
+  "segment": "Regular",
+  "signup_date": "2026-03-25"
+ },
+ {
+  "_id": "C172",
+  "name": "Customer 172",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-03-28"
+ },
+ {
+  "_id": "C173",
+  "name": "Customer 173",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-09-01"
+ },
+ {
+  "_id": "C174",
+  "name": "Customer 174",
+  "city": "Gurugram",
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-01-21"
+ },
+ {
+  "_id": "C175",
+  "name": "Customer 175",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-05-19"
+ },
+ {
+  "_id": "C176",
+  "name": "Customer 176",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Student",
+  "signup_date": "2026-03-31"
+ },
+ {
+  "_id": "C177",
+  "name": "Customer 177",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Premium",
+  "signup_date": "2026-07-19"
+ },
+ {
+  "_id": "C178",
+  "name": "Customer 178",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Premium",
+  "signup_date": "2026-09-01"
+ },
+ {
+  "_id": "C179",
+  "name": "Customer 179",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-01-06"
+ },
+ {
+  "_id": "C180",
+  "name": "Customer 180",
+  "city": null,
+  "sector": "Sector 56",
+  "segment": "Regular",
+  "signup_date": "2026-05-02"
+ },
+ {
+  "_id": "C181",
+  "name": "Customer 181",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Regular",
+  "signup_date": "2026-02-25"
+ },
+ {
+  "_id": "C182",
+  "name": "Customer 182",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Premium",
+  "signup_date": "2026-07-16"
+ },
+ {
+  "_id": "C183",
+  "name": "Customer 183",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-06-05"
+ },
+ {
+  "_id": "C184",
+  "name": "Customer 184",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Premium",
+  "signup_date": "2026-02-11"
+ },
+ {
+  "_id": "C185",
+  "name": "Customer 185",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-01-07"
+ },
+ {
+  "_id": "C186",
+  "name": "Customer 186",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Regular",
+  "signup_date": "2026-08-21"
+ },
+ {
+  "_id": "C187",
+  "name": "Customer 187",
+  "city": null,
+  "sector": "Sohna Road",
+  "segment": "Regular",
+  "signup_date": "2026-07-03"
+ },
+ {
+  "_id": "C188",
+  "name": "Customer 188",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-06-26"
+ },
+ {
+  "_id": "C189",
+  "name": "Customer 189",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Regular",
+  "signup_date": "2026-07-17"
+ },
+ {
+  "_id": "C190",
+  "name": "Customer 190",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Student",
+  "signup_date": "2026-06-03"
+ },
+ {
+  "_id": "C191",
+  "name": "Customer 191",
+  "city": "Gurugram",
+  "sector": "Sector 45",
+  "segment": "Premium",
+  "signup_date": "2026-05-25"
+ },
+ {
+  "_id": "C192",
+  "name": "Customer 192",
+  "city": "Gurugram",
+  "sector": "Sector 38",
+  "segment": "Regular",
+  "signup_date": "2026-04-20"
+ },
+ {
+  "_id": "C193",
+  "name": "Customer 193",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-06-15"
+ },
+ {
+  "_id": "C194",
+  "name": "Customer 194",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Regular",
+  "signup_date": "2026-04-18"
+ },
+ {
+  "_id": "C195",
+  "name": "Customer 195",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-09-03"
+ },
+ {
+  "_id": "C196",
+  "name": "Customer 196",
+  "city": "Gurugram",
+  "sector": "Golf Course Road",
+  "segment": "Premium",
+  "signup_date": "2026-08-01"
+ },
+ {
+  "_id": "C197",
+  "name": "Customer 197",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Premium",
+  "signup_date": "2026-04-22"
+ },
+ {
+  "_id": "C198",
+  "name": "Customer 198",
+  "city": "gurgaon ",
+  "sector": "Sector 56",
+  "segment": "Premium",
+  "signup_date": "2026-09-05"
+ },
+ {
+  "_id": "C199",
+  "name": "Customer 199",
+  "city": "Gurugram",
+  "sector": "DLF Phase 3",
+  "segment": "Premium",
+  "signup_date": "2026-08-24"
+ },
+ {
+  "_id": "C200",
+  "name": "Customer 200",
+  "city": "Gurugram",
+  "sector": "Sector 49",
+  "segment": "Regular",
+  "signup_date": "2026-07-31"
+ }
+]
