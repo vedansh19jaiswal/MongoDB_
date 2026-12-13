@@ -27,3 +27,11 @@ An earlier combined aggregation using an `$or` condition for missing, null, and 
 | Orders with no matching customer document (via `$lookup`) | 0 documents |
 
 The Compass aggregation joined `orders.customer_id` to `customers._id`, then filtered for empty `customer_match` arrays. The final pipeline returned no documents, indicating no unmatched customer references were found in this check.
+
+## Product reference integrity
+
+| Check | Actual result |
+|---|---:|
+| Order items with no matching product document (via `$lookup`) | 0 documents |
+
+The Compass aggregation unwound `orders.items`, joined `items.product_id` to `products._id`, and filtered for empty `product_match` arrays. No documents were returned, indicating no unmatched product references were found in this check.
