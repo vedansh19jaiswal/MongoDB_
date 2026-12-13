@@ -46,3 +46,19 @@ db.orders.aggregate([
   },
   { $match: { customer_match: { $eq: [] } } }
 ]);
+
+// Q6. Find order items whose product_id does not match products._id.
+// Verified in Compass: $unwind items, $lookup products, then match
+// empty product_match arrays. Result: no documents (0 invalid references).
+db.orders.aggregate([
+  { $unwind: "$items" },
+  {
+    $lookup: {
+      from: "products",
+      localField: "items.product_id",
+      foreignField: "_id",
+      as: "product_match"
+    }
+  },
+  { $match: { product_match: { $eq: [] } } }
+]);
