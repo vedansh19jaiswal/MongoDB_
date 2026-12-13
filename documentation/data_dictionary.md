@@ -32,7 +32,7 @@ Field definitions below are based on the documents inspected in MongoDB Compass.
 | `order_ts` | `ISODate('2026-09-25T21:04:30.000+00:00')` | Order timestamp | BSON Date (verified in Compass) |
 | `status` | `Delivered` | Order status | String |
 | `payment_mode` | `COD` | Payment method | String |
-| `delivery_minutes` | `14` | Delivery duration in minutes | Numeric or null; verify |
+| `delivery_minutes` | `14` | Delivery duration in minutes | Numeric (observed in Compass; collection-wide consistency not yet checked) |
 | `items` | Array | Products and quantities in the order | Array of embedded documents |
 | `order_total` | `1097` | Total order value | Numeric |
 
