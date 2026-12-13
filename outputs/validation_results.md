@@ -20,7 +20,8 @@ These are the results reported after running the corresponding checks in MongoDB
 | Products with missing, null, or empty `name` | `products` | 0 documents |
 | Orders with a total different from the sum of item subtotals | `orders` | 0 documents |
 | Products with `unit_price > mrp` | `products` | 0 documents |
-| Orders with missing or null `delivery_minutes` | `orders` | **109 orders** |
+| Orders with missing or null `delivery_minutes` | `orders` | 109 orders |
+| Orders with explicitly null `delivery_minutes` | `orders` | **109 orders** |
 
 ## Delivery-time validation finding
 
