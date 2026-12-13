@@ -30,7 +30,8 @@ This log records checks executed in MongoDB Compass and the results reported for
 | Missing, null, or empty customer name | `customers.name` | Match missing/null/empty values | 0 documents |
 | Missing, null, or empty product name | `products.name` | Match missing/null/empty values | 0 documents |
 | Missing or null order total | `orders.order_total` | Match missing/null values | 0 documents |
-| Missing or null delivery time | `orders.delivery_minutes` | Match missing or null values, then count | **109 orders** |
+| Explicit null delivery time | `orders.delivery_minutes` | Match BSON type `null`, then count | **109 orders** |
+| Missing delivery-time field | `orders.delivery_minutes` | Difference between combined missing/null count and explicit-null count | **0 orders** |
 
 ## Numeric and consistency checks
 
@@ -44,7 +45,7 @@ This log records checks executed in MongoDB Compass and the results reported for
 
 ## Cleaning finding and limitations
 
-The delivery-time validation identified **109 orders** with either a missing or null `delivery_minutes` value. Inspection confirmed that at least one matching document contains the field explicitly set to `null`. The count query combines missing and null values, so the 109 records are not all confirmed to be explicit nulls. No corrective data changes have been made.
+The delivery-time validation identified **109 orders with an explicit BSON null** in `delivery_minutes`. The combined check for missing or null values also returned 109, so the results indicate **0 orders with the field missing**. No corrective data changes have been made.
 
 An earlier combined query for missing, null, or empty `customer_id` values appeared to return 1,485 documents. This conflicted with the separate checks, which returned 0 for missing/null and 0 for empty strings. The combined result is therefore not treated as verified.
 
