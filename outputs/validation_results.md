@@ -107,3 +107,12 @@ The Compass aggregation `$match` stage checked for missing, null, or empty produ
 | Orders where `order_total` differs from sum of `items.qty × items.unit_price` | 0 documents |
 
 The Compass aggregation calculated each order's item subtotal using `$map`, `$multiply`, and `$sum`, then matched orders where the calculated value differed from `order_total`. No documents were returned.
+
+
+## Product price validation
+
+| Check | Actual result |
+|---|---:|
+| Products where `unit_price` is greater than `mrp` | 0 documents |
+
+The MongoDB Compass filter compared `unit_price` and `mrp` using `$expr` and `$gt`. No documents were returned. This indicates no products in this check had a selling price above their MRP.
