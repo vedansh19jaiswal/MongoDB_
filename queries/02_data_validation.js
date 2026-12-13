@@ -132,3 +132,14 @@ db.customers.find({
     { name: "" }
   ]
 });
+
+// Q14. Find products with a missing, null, or empty name.
+// Verified in Compass: $match for missing/null/empty name
+// returned no documents (0 matching products).
+db.products.find({
+  $or: [
+    { name: { $exists: false } },
+    { name: null },
+    { name: "" }
+  ]
+});
