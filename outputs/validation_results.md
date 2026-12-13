@@ -99,3 +99,11 @@ The Compass aggregation `$match` stage checked for missing, null, or empty custo
 | Products with missing, null, or empty `name` | 0 documents |
 
 The Compass aggregation `$match` stage checked for missing, null, or empty product names. No documents were returned.
+
+## Order total reconciliation
+
+| Check | Actual result |
+|---|---:|
+| Orders where `order_total` differs from sum of `items.qty × items.unit_price` | 0 documents |
+
+The Compass aggregation calculated each order's item subtotal using `$map`, `$multiply`, and `$sum`, then matched orders where the calculated value differed from `order_total`. No documents were returned.
