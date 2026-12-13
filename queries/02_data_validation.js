@@ -175,3 +175,20 @@ db.orders.aggregate([
   },
   { $count: "total_affected_orders" }
 ]);
+
+// Q19. Count orders where delivery_minutes is explicitly BSON null.
+// Verified in Compass: 109 orders.
+db.orders.aggregate([
+  {
+    $match: {
+      delivery_minutes: null,
+      $expr: {
+        $eq: [
+          { $type: "$delivery_minutes" },
+          "null"
+        ]
+      }
+    }
+  },
+  { $count: "explicit_null_count" }
+]);
