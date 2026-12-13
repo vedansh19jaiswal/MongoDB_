@@ -86,3 +86,11 @@ db.orders.aggregate([
   { $unwind: "$items" },
   { $match: { "items.qty": { $lte: 0 } } }
 ]);
+
+// Q9. Find embedded order items with negative unit_price.
+// Verified in Compass: $unwind items followed by $match on unit_price < 0
+// returned no documents (0 items with negative unit prices).
+db.orders.aggregate([
+  { $unwind: "$items" },
+  { $match: { "items.unit_price": { $lt: 0 } } }
+]);
