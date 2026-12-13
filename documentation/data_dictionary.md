@@ -29,7 +29,7 @@ Field definitions below are based on the documents inspected in MongoDB Compass.
 |---|---|---|---|
 | `_id` | `O00417` | Order identifier | String |
 | `customer_id` | `C052` | Reference to `customers._id` | String |
-| `order_ts` | `2026-09-25T21:04:30` | Order timestamp | Confirm exact BSON type |
+| `order_ts` | `ISODate('2026-09-25T21:04:30.000+00:00')` | Order timestamp | BSON Date (verified in Compass) |
 | `status` | `Delivered` | Order status | String |
 | `payment_mode` | `COD` | Payment method | String |
 | `delivery_minutes` | `14` | Delivery duration in minutes | Numeric or null; verify |
