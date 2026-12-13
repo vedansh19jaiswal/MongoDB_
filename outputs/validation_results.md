@@ -83,3 +83,11 @@ The Compass aggregation `$match` stage checked whether `order_total` was missing
 | Orders with missing, null, or empty `order_ts` | 0 documents |
 
 The Compass aggregation `$match` stage checked for missing, null, or empty `order_ts` values. No documents were returned.
+
+## Missing customer name validation
+
+| Check | Actual result |
+|---|---:|
+| Customers with missing, null, or empty `name` | 0 documents |
+
+The Compass aggregation `$match` stage checked for missing, null, or empty customer names. No documents were returned.
