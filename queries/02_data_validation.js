@@ -110,3 +110,14 @@ db.orders.find({
     { order_total: null }
   ]
 });
+
+// Q12. Find orders with a missing, null, or empty order_ts.
+// Verified in Compass: $match for missing/null/empty order_ts
+// returned no documents (0 matching orders).
+db.orders.find({
+  $or: [
+    { order_ts: { $exists: false } },
+    { order_ts: null },
+    { order_ts: "" }
+  ]
+});
