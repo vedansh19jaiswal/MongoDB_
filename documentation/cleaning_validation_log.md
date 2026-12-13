@@ -40,15 +40,18 @@ This log records checks executed in MongoDB Compass and the results reported for
 | Negative order total | `orders.order_total` | Match `order_total < 0` | 0 documents |
 | Order total reconciliation | `orders.order_total` and embedded items | Calculate sum of `qty × unit_price` and compare with `order_total` | 0 mismatched orders |
 | Selling price above MRP | `products.unit_price` and `products.mrp` | Compare fields using `$expr` and `$gt` | 0 documents |
+| Missing or null delivery time | `orders.delivery_minutes` | Match missing or null values | Matching documents found; at least one inspected value was explicitly `null`. Exact count not yet recorded. |
 
 ## Validation note and limitations
 
 An earlier combined query for missing, null, or empty `customer_id` values appeared to return 1,485 documents. This conflicted with the separate checks, which returned 0 for missing/null and 0 for empty strings. The combined result is therefore not treated as verified and should not be used as a finding without rerunning and investigating it.
 
+The delivery-time check found matching orders, and inspection confirmed that at least one has `delivery_minutes: null`. The total number of affected orders has not yet been counted. This is a confirmed data-quality issue; no correction has been made.
+
 The checks above do not yet establish:
-- BSON type consistency for all fields, including `customers.signup_date` and `orders.order_ts`.
-- Whether `orders.delivery_minutes` is consistently present and within an acceptable range.
+- BSON type consistency for every field.
+- Whether `orders.delivery_minutes` is consistently numeric and within an acceptable range.
 - Duplicate identifiers in the `customers` and `products` collections.
 - Whether every numeric field is stored using the intended BSON numeric type.
 
-No corrective data changes are recorded here because the checks above did not identify confirmed problematic documents. Further type and range checks remain to be completed.
+No corrective data changes are recorded here. Validation findings are recorded as observed; further type and range checks remain to be completed.
