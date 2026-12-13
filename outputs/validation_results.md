@@ -35,3 +35,11 @@ The Compass aggregation joined `orders.customer_id` to `customers._id`, then fil
 | Order items with no matching product document (via `$lookup`) | 0 documents |
 
 The Compass aggregation unwound `orders.items`, joined `items.product_id` to `products._id`, and filtered for empty `product_match` arrays. No documents were returned, indicating no unmatched product references were found in this check.
+
+## Missing product ID validation
+
+| Check | Actual result |
+|---|---:|
+| Embedded order items with missing, null, or empty `product_id` | 0 documents |
+
+The Compass aggregation unwound the `items` array and matched missing, null, or empty `items.product_id` values. No documents were returned.
