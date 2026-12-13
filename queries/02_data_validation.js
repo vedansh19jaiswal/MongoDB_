@@ -172,3 +172,46 @@ db.orders.aggregate([
     }
   }
 ]);
+
+
+// Q16. Find order items with missing, null, or empty product_id.
+// Verified in Compass: no documents returned (0).
+// (This check was previously run; included here to keep the script complete.)
+db.orders.aggregate([
+  { $unwind: "$items" },
+  { $match: { $or: [
+    { "items.product_id": { $exists: false } },
+    { "items.product_id": null },
+    { "items.product_id": "" }
+  ] } }
+]);
+
+// Q17. Find orders with missing, null, or empty order_ts.
+// Verified in Compass: no documents returned (0).
+db.orders.find({ $or: [
+  { order_ts: { $exists: false } },
+  { order_ts: null },
+  { order_ts: "" }
+] });
+
+// Q18. Find customers with missing, null, or empty name.
+// Verified in Compass: no documents returned (0).
+db.customers.find({ $or: [
+  { name: { $exists: false } },
+  { name: null },
+  { name: "" }
+] });
+
+// Q19. Find products with missing, null, or empty name.
+// Verified in Compass: no documents returned (0).
+db.products.find({ $or: [
+  { name: { $exists: false } },
+  { name: null },
+  { name: "" }
+] });
+
+// Q20. Find products where selling price exceeds MRP.
+// Verified in Compass: no documents returned (0).
+db.products.find({
+  $expr: { $gt: ["$unit_price", "$mrp"] }
+});
