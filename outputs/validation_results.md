@@ -75,3 +75,11 @@ The Compass filter `{ "order_total": { "$lt": 0 } }` returned no documents.
 | Orders with missing or null `order_total` | 0 documents |
 
 The Compass aggregation `$match` stage checked whether `order_total` was missing or null. No documents were returned.
+
+## Missing order timestamp validation
+
+| Check | Actual result |
+|---|---:|
+| Orders with missing, null, or empty `order_ts` | 0 documents |
+
+The Compass aggregation `$match` stage checked for missing, null, or empty `order_ts` values. No documents were returned.
