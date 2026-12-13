@@ -91,3 +91,11 @@ The Compass aggregation `$match` stage checked for missing, null, or empty `orde
 | Customers with missing, null, or empty `name` | 0 documents |
 
 The Compass aggregation `$match` stage checked for missing, null, or empty customer names. No documents were returned.
+
+## Missing product name validation
+
+| Check | Actual result |
+|---|---:|
+| Products with missing, null, or empty `name` | 0 documents |
+
+The Compass aggregation `$match` stage checked for missing, null, or empty product names. No documents were returned.
