@@ -20,6 +20,14 @@ var airDB = db.getSiblingDB("airline_analysis")
 if (airDB.getCollectionNames().includes("validated_2021")) {
   throw new Error("Existing validated_2021 preserved")
 }
+const profile = flights.aggregate([rules[0],
+  {$group:{_id:["$month","$carrier","$airport"],copies:{$sum:1}}},
+  {$group:{_id:null,maxCopies:{$max:"$copies"}}}
+]).toArray()
+if (!profile.length || profile[0].maxCopies !== 1)
+  throw new Error("Check 2021 coverage and duplicate keys before saving")
+if (!flights.aggregate([...rules,{$limit:1}]).hasNext())
+  throw new Error("No eligible records. Check numeric types.")
 flights.aggregate([...rules,{$out:"validated_2021"}]).toArray()
 printjson(airDB.validated_2021.aggregate([
   {$group:{_id:null,rows:{$sum:1},flights:{$sum:"$arr_flights"},

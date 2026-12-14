@@ -38,17 +38,22 @@ The first script creates RetailKart_A1_Review and stops before writing if its ta
 
 Pages 1–2 establish the raw counts and 15 identical duplicate copies. Pages 3–4 normalize cities, dates and categories. Pages 5–7 retain one copy per ID, parse timestamps, join customers and products, repair lines and rebuild baskets with $out. Pages 8–9 show the repeated checks. Page 10 compares every record to the earlier BDA-k snapshot. Run compare.js only when that reference database is available.
 
-## Optional Python comparison and baseline import
+## Optional comparison with the original snapshot
 
 1. For an offline rebuild, use Python 3.13 and run `python scripts/run_all.py`. It writes to data/, checks the cleaned records and compares all six rebuilt JSON arrays with the submitted snapshots. Expect six matches. The committed snapshots remain unchanged.
 2. For a fresh local MongoDB server with standalone mongosh, run the first command below once. It reads the committed cleaned files, parses dates with EJSON, creates the collections and inserts the documents. It stops if a target collection exists. Skip this step for the existing **BDA-k** database. The baseline is used only for comparison.
-3. The remaining two commands use the MongoDB rebuild from the primary workflow. In Compass, paste the query blocks into the embedded shell individually. The import script needs standalone mongosh.
+3. After the primary workflow, run the comparison. Expect three true values, one for each collection. The baseline import and raw loader require standalone mongosh. Both use local files.
 
 ```sh
 mongosh --quiet --file queries/00_create_insert.js
-mongosh --quiet --file queries/01_basic_queries.js
-mongosh --quiet --file queries/02_data_validation.js
+mongosh --quiet --file queries/compare.js
 ```
+
+## Scope and limitations
+
+The model suits order retrieval because the basket is small and the price belongs to the purchase. Keeping customer and catalogue records separate avoids duplicating their descriptions. The single raw staging document preserves repeated identifiers for this small exercise. For a larger feed, use separate staging documents with generated keys and a source order ID to avoid the BSON document size limit.
+
+Discarding damaged lines can reduce basket values, and replacing a zero price with catalogue price assumes there was no promotion. The generator supports that assumption here. Real records would need receipts or a discount ledger. No conclusion about actual Gurugram customers follows from these simulated orders.
 
 ## Results and interpretation
 

@@ -58,22 +58,28 @@ After validation, group by destination across all months and airlines. Sum minut
 | 371 airports | 19,928 | 5,995,305 | 103,052 | 14,117 | 1,010,315 | 66,612,752 | 23,479,741 |
 | 12 months | 19,928 | 5,995,305 | 103,052 | 14,117 | 1,010,315 | 66,612,752 | 23,479,741 |
 
-The source query sums cleaned documents once. Three separate branches group and re-sum before any ranking filters. Every difference is zero. The carrier table excludes 60,542 schedules and 264 cancellations. The five airports account for 5,164,904 late-aircraft minutes, leaving 18,314,837 elsewhere. This tests aggregation consistency within Atlas. It cannot detect omissions in the original import.
+The source query sums cleaned documents once. Three separate branches group and re-sum before any ranking filters. Every difference is zero. The full 16-carrier ranking excludes 60,542 schedules and 264 cancellations. The five airports account for 5,164,904 late-aircraft minutes, leaving 18,314,837 elsewhere. This tests aggregation consistency within Atlas. It cannot detect omissions in the original import.
 
 ## Cleaning evidence
 
 [MongoDB cleaning script](queries/clean_mongodb.js) · [Three additional Compass snips](screenshots/MongoDB-Cleaning.pdf) · [Python comparison](queries/compare_cleaning.py)
 
-The main analysis applies MongoDB filters directly. To save a separate checked collection, run `mongosh --quiet --file queries/clean_mongodb.js` from Assignment 2 on a local copy of airline_analysis.airline_delay_monthly. The script uses the same rules as analysis.js and stops if validated_2021 already exists. Page 1 shows the accepted and rejected groups, page 2 the saved totals and page 3 the 19,928 unique business keys. The original source remains unchanged.
+The main analysis applies MongoDB filters directly. To save a separate checked collection, run `mongosh --quiet --file queries/clean_mongodb.js` from the assignment2 folder on a local copy of airline_analysis.airline_delay_monthly. The script uses the same rules as analysis.js and stops if validated_2021 already exists. Page 1 shows the accepted and rejected groups, page 2 the saved totals and page 3 the 19,928 unique business keys. The original source remains unchanged.
 
 For an optional independent check, run `python queries/compare_cleaning.py data/cleaned/typed.ndjson comparison.ndjson` with a new output filename. A JSON array export with plain numeric fields also works. The Python check on the same 2021 Atlas extract retained 19,928 of 19,954 rows and matched MongoDB on 5,995,305 flights, 103,052 cancellations and 23,479,741 late-aircraft minutes.
+
+## Independent results check
+
+[Verification script](queries/verify_snapshot.py) · [Recorded checks](outputs/verification.md)
+
+The three displayed carriers are the first three of the 16 eligible carriers. All 17 contribute to the network rate. The 100,000-flight screen excludes one carrier. The destination ranking uses minutes, so traffic volume affects the result. A minute of reported delay is not a passenger-minute.
 
 ## Reproduce
 
 The input is the existing Atlas collection **airline_analysis.airline_delay_monthly**. Assignment 1 used RetailKart. The provisional 2025 route study was replaced because the extract ends in May 2022 and has only destination codes. Calendar 2021 is the latest complete year and includes unusual pandemic-era operating conditions.
 
 1. Use the existing collection or follow the [fresh import instructions](documentation/validation.md). Keep credentials outside the repository.
-2. In a connected mongosh session opened from the Assignment 2 folder, run `load("queries/analysis.js")`. The script is read-only. Run the complete script in order. It defines the shared filter, profiles coverage, audits and lists exclusions, checks the retained rows, sums the source, answers both questions and reconciles the totals.
+2. In a connected mongosh session opened from the assignment2 folder, run `load("queries/analysis.js")`. The script is read-only. Run the complete script in order. It defines the shared filter, profiles coverage, audits and lists exclusions, checks the retained rows, sums the source, answers both questions and reconciles the totals.
 3. Compare labelled outputs with [runs.json](outputs/runs.json). Unsorted groups and sets may appear in a different order. An empty array from the post-cleaning failure query means zero failures. The [PDF](screenshots/Query-Screenshots.pdf) contains five original MongoDB Compass window captures. The queries ran in the local Dbms-K shell on a copy of the 19,954 Atlas records for 2021, restricted to the fields needed for these checks. The first page defines the shared variables. The carrier screenshot shows the top five. The full ranking and Atlas results are linked above. [Commands shown in the screenshots](queries/compass-snips.js) can be run one block at a time in the airline_analysis shell.
 
 **AI disclosure.** OpenAI Codex assisted with query design and execution in Atlas, validation, interpretation, writing, screenshots and repository preparation.

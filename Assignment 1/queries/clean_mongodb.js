@@ -6,7 +6,6 @@ var source = {_id:"seed42"}
 for(const k of ["customers","products","orders"])
   source[k] = JSON.parse(require("fs").readFileSync(k+"_raw.json","utf8"))
 rk.raw.insertOne(source)
-var rk = db.getSiblingDB("RetailKart_A1_Review")
 var raw = rk.raw
 printjson(raw.aggregate([{$project:{_id:0, customers:{$size:"$customers"},
   products:{$size:"$products"},orders:{$size:"$orders"}}}]).toArray())
@@ -69,7 +68,7 @@ var eligible = [...uniqueOrders,
   {$match:{"customer.0":{$exists:true}}},
   {$unset:"customer"}
 ]
-raw.aggregate([...eligible,{$count:"eligibleOrders"}]).toArray()
+printjson(raw.aggregate([...eligible,{$count:"eligibleOrders"}]).toArray())
 var lines = [...eligible,
   {$unwind:{path:"$items",includeArrayIndex:"line"}},
   {$set:{"items.qty":{$toInt:"$items.qty"}}},

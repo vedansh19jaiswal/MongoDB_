@@ -6,6 +6,11 @@ import sys
 measures = """arr_flights arr_del15 arr_cancelled arr_diverted arr_delay
 carrier_delay weather_delay nas_delay security_delay late_aircraft_delay
 carrier_ct weather_ct nas_ct security_ct late_aircraft_ct""".split()
+from pathlib import Path
+if len(sys.argv) == 3:
+    target = Path(sys.argv[2])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    sys.stdout = target.open("x", encoding="utf-8")
 with open(sys.argv[1], encoding="utf-8-sig", newline="") as source:
     reader = csv.DictReader(source)
     reader.fieldnames = [k.strip().lower() for k in reader.fieldnames]

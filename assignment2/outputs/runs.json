@@ -1,0 +1,2654 @@
+{
+  "years": {
+    "pipeline": [
+      {
+        "$group": {
+          "_id": "$year",
+          "rows": {
+            "$sum": 1
+          },
+          "first": {
+            "$min": "$month"
+          },
+          "last": {
+            "$max": "$month"
+          },
+          "missing": {
+            "$sum": {
+              "$toInt": "$flag_missing_numeric"
+            }
+          }
+        }
+      },
+      {
+        "$sort": {
+          "_id": 1
+        }
+      }
+    ],
+    "output": [
+      {
+        "_id": 2003,
+        "rows": 8763,
+        "first": 6,
+        "last": 12,
+        "missing": 6
+      },
+      {
+        "_id": 2004,
+        "rows": 16705,
+        "first": 1,
+        "last": 12,
+        "missing": 16
+      },
+      {
+        "_id": 2005,
+        "rows": 17024,
+        "first": 1,
+        "last": 12,
+        "missing": 21
+      },
+      {
+        "_id": 2006,
+        "rows": 18090,
+        "first": 1,
+        "last": 12,
+        "missing": 28
+      },
+      {
+        "_id": 2007,
+        "rows": 19518,
+        "first": 1,
+        "last": 12,
+        "missing": 33
+      },
+      {
+        "_id": 2008,
+        "rows": 18967,
+        "first": 1,
+        "last": 12,
+        "missing": 82
+      },
+      {
+        "_id": 2009,
+        "rows": 17687,
+        "first": 1,
+        "last": 12,
+        "missing": 50
+      },
+      {
+        "_id": 2010,
+        "rows": 17575,
+        "first": 1,
+        "last": 12,
+        "missing": 21
+      },
+      {
+        "_id": 2011,
+        "rows": 15585,
+        "first": 1,
+        "last": 12,
+        "missing": 23
+      },
+      {
+        "_id": 2012,
+        "rows": 14387,
+        "first": 1,
+        "last": 12,
+        "missing": 21
+      },
+      {
+        "_id": 2013,
+        "rows": 16089,
+        "first": 1,
+        "last": 12,
+        "missing": 21
+      },
+      {
+        "_id": 2014,
+        "rows": 13980,
+        "first": 1,
+        "last": 12,
+        "missing": 23
+      },
+      {
+        "_id": 2015,
+        "rows": 13528,
+        "first": 1,
+        "last": 12,
+        "missing": 15
+      },
+      {
+        "_id": 2016,
+        "rows": 12217,
+        "first": 1,
+        "last": 12,
+        "missing": 22
+      },
+      {
+        "_id": 2017,
+        "rows": 12518,
+        "first": 1,
+        "last": 12,
+        "missing": 15
+      },
+      {
+        "_id": 2018,
+        "rows": 17135,
+        "first": 1,
+        "last": 12,
+        "missing": 31
+      },
+      {
+        "_id": 2019,
+        "rows": 20946,
+        "first": 1,
+        "last": 12,
+        "missing": 19
+      },
+      {
+        "_id": 2020,
+        "rows": 18859,
+        "first": 1,
+        "last": 12,
+        "missing": 262
+      },
+      {
+        "_id": 2021,
+        "rows": 19954,
+        "first": 1,
+        "last": 12,
+        "missing": 25
+      },
+      {
+        "_id": 2022,
+        "rows": 8490,
+        "first": 1,
+        "last": 5,
+        "missing": 15
+      }
+    ]
+  },
+  "audit": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$group": {
+          "_id": {
+            "flag": "$flag_missing_numeric",
+            "keep": {
+              "$and": [
+                {
+                  "$in": [
+                    "$month",
+                    [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12
+                    ]
+                  ]
+                },
+                {
+                  "$regexMatch": {
+                    "input": {
+                      "$ifNull": [
+                        "$carrier",
+                        ""
+                      ]
+                    },
+                    "regex": "^[A-Z0-9]{2}$"
+                  }
+                },
+                {
+                  "$regexMatch": {
+                    "input": {
+                      "$ifNull": [
+                        "$airport",
+                        ""
+                      ]
+                    },
+                    "regex": "^[A-Z]{3}$"
+                  }
+                },
+                {
+                  "$allElementsTrue": [
+                    {
+                      "$map": {
+                        "input": [
+                          "$arr_flights",
+                          "$arr_cancelled",
+                          "$arr_diverted",
+                          "$arr_del15",
+                          "$arr_delay",
+                          "$carrier_delay",
+                          "$weather_delay",
+                          "$nas_delay",
+                          "$security_delay",
+                          "$late_aircraft_delay"
+                        ],
+                        "as": "n",
+                        "in": {
+                          "$and": [
+                            {
+                              "$isNumber": "$$n"
+                            },
+                            {
+                              "$gte": [
+                                "$$n",
+                                0
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "$lte": [
+                    {
+                      "$add": [
+                        "$arr_cancelled",
+                        "$arr_diverted",
+                        "$arr_del15"
+                      ]
+                    },
+                    "$arr_flights"
+                  ]
+                },
+                {
+                  "$eq": [
+                    "$arr_delay",
+                    {
+                      "$add": [
+                        "$carrier_delay",
+                        "$weather_delay",
+                        "$nas_delay",
+                        "$security_delay",
+                        "$late_aircraft_delay"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "rows": {
+            "$sum": 1
+          },
+          "flights": {
+            "$sum": "$arr_flights"
+          },
+          "missingWeatherCt": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$isNumber": "$weather_ct"
+                },
+                0,
+                1
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "output": [
+      {
+        "_id": {
+          "flag": true,
+          "keep": false
+        },
+        "rows": 25,
+        "flights": 5,
+        "missingWeatherCt": 22
+      },
+      {
+        "_id": {
+          "flag": false,
+          "keep": false
+        },
+        "rows": 1,
+        "flights": 87,
+        "missingWeatherCt": 0
+      },
+      {
+        "_id": {
+          "flag": false,
+          "keep": true
+        },
+        "rows": 19928,
+        "flights": 5995305,
+        "missingWeatherCt": 0
+      }
+    ]
+  },
+  "keys": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$group": {
+          "_id": [
+            "$month",
+            "$carrier",
+            "$airport"
+          ],
+          "n": {
+            "$sum": 1
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": null,
+          "keys": {
+            "$sum": 1
+          },
+          "maxCopies": {
+            "$max": "$n"
+          }
+        }
+      }
+    ],
+    "output": [
+      {
+        "_id": null,
+        "keys": 19954,
+        "maxCopies": 1
+      }
+    ]
+  },
+  "missing": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$match": {
+          "flag_missing_numeric": true
+        }
+      },
+      {
+        "$group": {
+          "_id": {
+            "$type": "$arr_flights"
+          },
+          "n": {
+            "$sum": 1
+          },
+          "scheduled": {
+            "$sum": "$arr_flights"
+          },
+          "cancel": {
+            "$sum": "$arr_cancelled"
+          },
+          "inbound": {
+            "$sum": "$late_aircraft_delay"
+          }
+        }
+      }
+    ],
+    "output": [
+      {
+        "_id": "double",
+        "n": 3,
+        "scheduled": 5,
+        "cancel": 5,
+        "inbound": 0
+      },
+      {
+        "_id": "missing",
+        "n": 22,
+        "scheduled": 0,
+        "cancel": 0,
+        "inbound": 0
+      }
+    ]
+  },
+  "reject": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$match": {
+          "flag_missing_numeric": false,
+          "$expr": {
+            "$not": [
+              {
+                "$and": [
+                  {
+                    "$in": [
+                      "$month",
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                      ]
+                    ]
+                  },
+                  {
+                    "$regexMatch": {
+                      "input": {
+                        "$ifNull": [
+                          "$carrier",
+                          ""
+                        ]
+                      },
+                      "regex": "^[A-Z0-9]{2}$"
+                    }
+                  },
+                  {
+                    "$regexMatch": {
+                      "input": {
+                        "$ifNull": [
+                          "$airport",
+                          ""
+                        ]
+                      },
+                      "regex": "^[A-Z]{3}$"
+                    }
+                  },
+                  {
+                    "$allElementsTrue": [
+                      {
+                        "$map": {
+                          "input": [
+                            "$arr_flights",
+                            "$arr_cancelled",
+                            "$arr_diverted",
+                            "$arr_del15",
+                            "$arr_delay",
+                            "$carrier_delay",
+                            "$weather_delay",
+                            "$nas_delay",
+                            "$security_delay",
+                            "$late_aircraft_delay"
+                          ],
+                          "as": "n",
+                          "in": {
+                            "$and": [
+                              {
+                                "$isNumber": "$$n"
+                              },
+                              {
+                                "$gte": [
+                                  "$$n",
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      {
+                        "$add": [
+                          "$arr_cancelled",
+                          "$arr_diverted",
+                          "$arr_del15"
+                        ]
+                      },
+                      "$arr_flights"
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      "$arr_delay",
+                      {
+                        "$add": [
+                          "$carrier_delay",
+                          "$weather_delay",
+                          "$nas_delay",
+                          "$security_delay",
+                          "$late_aircraft_delay"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "airport": 1,
+          "carrier": 1,
+          "month": 1,
+          "arr_flights": 1,
+          "arr_cancelled": 1,
+          "arr_diverted": 1,
+          "arr_del15": 1,
+          "arr_delay": 1,
+          "carrier_delay": 1,
+          "weather_delay": 1,
+          "nas_delay": 1,
+          "security_delay": 1,
+          "late_aircraft_delay": 1
+        }
+      }
+    ],
+    "output": [
+      {
+        "month": 3,
+        "carrier": "F9",
+        "airport": "STL",
+        "arr_flights": 87,
+        "arr_del15": 17,
+        "arr_cancelled": 3,
+        "arr_diverted": 0,
+        "arr_delay": 559,
+        "carrier_delay": 99,
+        "weather_delay": 0,
+        "nas_delay": 261,
+        "security_delay": 0,
+        "late_aircraft_delay": 179
+      }
+    ]
+  },
+  "detail": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$not": [
+              {
+                "$and": [
+                  {
+                    "$in": [
+                      "$month",
+                      [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                      ]
+                    ]
+                  },
+                  {
+                    "$regexMatch": {
+                      "input": {
+                        "$ifNull": [
+                          "$carrier",
+                          ""
+                        ]
+                      },
+                      "regex": "^[A-Z0-9]{2}$"
+                    }
+                  },
+                  {
+                    "$regexMatch": {
+                      "input": {
+                        "$ifNull": [
+                          "$airport",
+                          ""
+                        ]
+                      },
+                      "regex": "^[A-Z]{3}$"
+                    }
+                  },
+                  {
+                    "$allElementsTrue": [
+                      {
+                        "$map": {
+                          "input": [
+                            "$arr_flights",
+                            "$arr_cancelled",
+                            "$arr_diverted",
+                            "$arr_del15",
+                            "$arr_delay",
+                            "$carrier_delay",
+                            "$weather_delay",
+                            "$nas_delay",
+                            "$security_delay",
+                            "$late_aircraft_delay"
+                          ],
+                          "as": "n",
+                          "in": {
+                            "$and": [
+                              {
+                                "$isNumber": "$$n"
+                              },
+                              {
+                                "$gte": [
+                                  "$$n",
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      {
+                        "$add": [
+                          "$arr_cancelled",
+                          "$arr_diverted",
+                          "$arr_del15"
+                        ]
+                      },
+                      "$arr_flights"
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      "$arr_delay",
+                      {
+                        "$add": [
+                          "$carrier_delay",
+                          "$weather_delay",
+                          "$nas_delay",
+                          "$security_delay",
+                          "$late_aircraft_delay"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$sort": {
+          "month": 1,
+          "carrier": 1,
+          "airport": 1
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "month": 1,
+          "carrier": 1,
+          "airport": 1,
+          "arr_flights": 1,
+          "arr_cancelled": 1,
+          "arr_delay": 1,
+          "late_aircraft_delay": 1
+        }
+      }
+    ],
+    "output": [
+      {
+        "month": 1,
+        "carrier": "YV",
+        "airport": "MOB"
+      },
+      {
+        "month": 2,
+        "carrier": "AA",
+        "airport": "LIH",
+        "arr_flights": 2,
+        "arr_cancelled": 2,
+        "arr_delay": 0,
+        "late_aircraft_delay": 0
+      },
+      {
+        "month": 2,
+        "carrier": "DL",
+        "airport": "CAE"
+      },
+      {
+        "month": 3,
+        "carrier": "F9",
+        "airport": "STL",
+        "arr_flights": 87,
+        "arr_cancelled": 3,
+        "arr_delay": 559,
+        "late_aircraft_delay": 179
+      },
+      {
+        "month": 3,
+        "carrier": "YV",
+        "airport": "DAY"
+      },
+      {
+        "month": 3,
+        "carrier": "YX",
+        "airport": "MDT"
+      },
+      {
+        "month": 3,
+        "carrier": "YX",
+        "airport": "TUL"
+      },
+      {
+        "month": 4,
+        "carrier": "AA",
+        "airport": "CVG"
+      },
+      {
+        "month": 7,
+        "carrier": "OO",
+        "airport": "JAX"
+      },
+      {
+        "month": 7,
+        "carrier": "YX",
+        "airport": "CHA"
+      },
+      {
+        "month": 7,
+        "carrier": "YX",
+        "airport": "ICT"
+      },
+      {
+        "month": 7,
+        "carrier": "YX",
+        "airport": "LIT"
+      },
+      {
+        "month": 7,
+        "carrier": "YX",
+        "airport": "PIA"
+      },
+      {
+        "month": 8,
+        "carrier": "UA",
+        "airport": "ABQ"
+      },
+      {
+        "month": 8,
+        "carrier": "YV",
+        "airport": "LIT"
+      },
+      {
+        "month": 8,
+        "carrier": "YX",
+        "airport": "CID"
+      },
+      {
+        "month": 8,
+        "carrier": "YX",
+        "airport": "LNK"
+      },
+      {
+        "month": 8,
+        "carrier": "YX",
+        "airport": "MLI"
+      },
+      {
+        "month": 9,
+        "carrier": "OO",
+        "airport": "BGR"
+      },
+      {
+        "month": 9,
+        "carrier": "OO",
+        "airport": "TYR",
+        "arr_flights": 1,
+        "arr_cancelled": 1,
+        "arr_delay": 0,
+        "late_aircraft_delay": 0
+      },
+      {
+        "month": 10,
+        "carrier": "F9",
+        "airport": "LAX"
+      },
+      {
+        "month": 10,
+        "carrier": "OO",
+        "airport": "ABI"
+      },
+      {
+        "month": 10,
+        "carrier": "OO",
+        "airport": "CYS",
+        "arr_flights": 2,
+        "arr_cancelled": 2,
+        "arr_delay": 0,
+        "late_aircraft_delay": 0
+      },
+      {
+        "month": 10,
+        "carrier": "OO",
+        "airport": "TYR"
+      },
+      {
+        "month": 12,
+        "carrier": "MQ",
+        "airport": "MFE"
+      },
+      {
+        "month": 12,
+        "carrier": "YV",
+        "airport": "BRO"
+      }
+    ]
+  },
+  "extreme": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$sort": {
+          "arr_delay": -1
+        }
+      },
+      {
+        "$limit": 1
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "month": 1,
+          "airport": 1,
+          "carrier": 1,
+          "arr_flights": 1,
+          "arr_cancelled": 1,
+          "arr_diverted": 1,
+          "arr_del15": 1,
+          "arr_delay": 1,
+          "carrier_delay": 1,
+          "weather_delay": 1,
+          "nas_delay": 1,
+          "security_delay": 1,
+          "late_aircraft_delay": 1
+        }
+      }
+    ],
+    "output": [
+      {
+        "month": 6,
+        "carrier": "AA",
+        "airport": "DFW",
+        "arr_flights": 13036,
+        "arr_del15": 3402,
+        "arr_cancelled": 705,
+        "arr_diverted": 66,
+        "arr_delay": 305694,
+        "carrier_delay": 105806,
+        "weather_delay": 14883,
+        "nas_delay": 53140,
+        "security_delay": 1112,
+        "late_aircraft_delay": 130753
+      }
+    ]
+  },
+  "after": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$and": [
+              {
+                "$in": [
+                  "$month",
+                  [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                ]
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$carrier",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z0-9]{2}$"
+                }
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$airport",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z]{3}$"
+                }
+              },
+              {
+                "$allElementsTrue": [
+                  {
+                    "$map": {
+                      "input": [
+                        "$arr_flights",
+                        "$arr_cancelled",
+                        "$arr_diverted",
+                        "$arr_del15",
+                        "$arr_delay",
+                        "$carrier_delay",
+                        "$weather_delay",
+                        "$nas_delay",
+                        "$security_delay",
+                        "$late_aircraft_delay"
+                      ],
+                      "as": "n",
+                      "in": {
+                        "$and": [
+                          {
+                            "$isNumber": "$$n"
+                          },
+                          {
+                            "$gte": [
+                              "$$n",
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$lte": [
+                  {
+                    "$add": [
+                      "$arr_cancelled",
+                      "$arr_diverted",
+                      "$arr_del15"
+                    ]
+                  },
+                  "$arr_flights"
+                ]
+              },
+              {
+                "$eq": [
+                  "$arr_delay",
+                  {
+                    "$add": [
+                      "$carrier_delay",
+                      "$weather_delay",
+                      "$nas_delay",
+                      "$security_delay",
+                      "$late_aircraft_delay"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$match": {
+          "$or": [
+            {
+              "flag_missing_numeric": true
+            },
+            {
+              "$expr": {
+                "$not": [
+                  {
+                    "$and": [
+                      {
+                        "$in": [
+                          "$month",
+                          [
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12
+                          ]
+                        ]
+                      },
+                      {
+                        "$regexMatch": {
+                          "input": {
+                            "$ifNull": [
+                              "$carrier",
+                              ""
+                            ]
+                          },
+                          "regex": "^[A-Z0-9]{2}$"
+                        }
+                      },
+                      {
+                        "$regexMatch": {
+                          "input": {
+                            "$ifNull": [
+                              "$airport",
+                              ""
+                            ]
+                          },
+                          "regex": "^[A-Z]{3}$"
+                        }
+                      },
+                      {
+                        "$allElementsTrue": [
+                          {
+                            "$map": {
+                              "input": [
+                                "$arr_flights",
+                                "$arr_cancelled",
+                                "$arr_diverted",
+                                "$arr_del15",
+                                "$arr_delay",
+                                "$carrier_delay",
+                                "$weather_delay",
+                                "$nas_delay",
+                                "$security_delay",
+                                "$late_aircraft_delay"
+                              ],
+                              "as": "n",
+                              "in": {
+                                "$and": [
+                                  {
+                                    "$isNumber": "$$n"
+                                  },
+                                  {
+                                    "$gte": [
+                                      "$$n",
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "$lte": [
+                          {
+                            "$add": [
+                              "$arr_cancelled",
+                              "$arr_diverted",
+                              "$arr_del15"
+                            ]
+                          },
+                          "$arr_flights"
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          "$arr_delay",
+                          {
+                            "$add": [
+                              "$carrier_delay",
+                              "$weather_delay",
+                              "$nas_delay",
+                              "$security_delay",
+                              "$late_aircraft_delay"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "$count": "failures"
+      }
+    ],
+    "output": []
+  },
+  "types": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$and": [
+              {
+                "$in": [
+                  "$month",
+                  [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                ]
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$carrier",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z0-9]{2}$"
+                }
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$airport",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z]{3}$"
+                }
+              },
+              {
+                "$allElementsTrue": [
+                  {
+                    "$map": {
+                      "input": [
+                        "$arr_flights",
+                        "$arr_cancelled",
+                        "$arr_diverted",
+                        "$arr_del15",
+                        "$arr_delay",
+                        "$carrier_delay",
+                        "$weather_delay",
+                        "$nas_delay",
+                        "$security_delay",
+                        "$late_aircraft_delay"
+                      ],
+                      "as": "n",
+                      "in": {
+                        "$and": [
+                          {
+                            "$isNumber": "$$n"
+                          },
+                          {
+                            "$gte": [
+                              "$$n",
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$lte": [
+                  {
+                    "$add": [
+                      "$arr_cancelled",
+                      "$arr_diverted",
+                      "$arr_del15"
+                    ]
+                  },
+                  "$arr_flights"
+                ]
+              },
+              {
+                "$eq": [
+                  "$arr_delay",
+                  {
+                    "$add": [
+                      "$carrier_delay",
+                      "$weather_delay",
+                      "$nas_delay",
+                      "$security_delay",
+                      "$late_aircraft_delay"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": null,
+          "months": {
+            "$addToSet": "$month"
+          },
+          "yearType": {
+            "$addToSet": {
+              "$type": "$year"
+            }
+          },
+          "monthType": {
+            "$addToSet": {
+              "$type": "$month"
+            }
+          },
+          "fractional": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$anyElementTrue": [
+                    {
+                      "$map": {
+                        "input": [
+                          "$arr_flights",
+                          "$arr_cancelled",
+                          "$arr_diverted",
+                          "$arr_del15",
+                          "$arr_delay",
+                          "$carrier_delay",
+                          "$weather_delay",
+                          "$nas_delay",
+                          "$security_delay",
+                          "$late_aircraft_delay"
+                        ],
+                        "as": "x",
+                        "in": {
+                          "$ne": [
+                            "$$x",
+                            {
+                              "$trunc": "$$x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                1,
+                0
+              ]
+            }
+          },
+          "noFlights": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$arr_flights",
+                    0
+                  ]
+                },
+                1,
+                0
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "output": [
+      {
+        "_id": null,
+        "months": [
+          7,
+          12,
+          3,
+          4,
+          9,
+          11,
+          10,
+          6,
+          5,
+          2,
+          8,
+          1
+        ],
+        "yearType": [
+          "int"
+        ],
+        "monthType": [
+          "int"
+        ],
+        "fractional": 0,
+        "noFlights": 0
+      }
+    ]
+  },
+  "names": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$and": [
+              {
+                "$in": [
+                  "$month",
+                  [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                ]
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$carrier",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z0-9]{2}$"
+                }
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$airport",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z]{3}$"
+                }
+              },
+              {
+                "$allElementsTrue": [
+                  {
+                    "$map": {
+                      "input": [
+                        "$arr_flights",
+                        "$arr_cancelled",
+                        "$arr_diverted",
+                        "$arr_del15",
+                        "$arr_delay",
+                        "$carrier_delay",
+                        "$weather_delay",
+                        "$nas_delay",
+                        "$security_delay",
+                        "$late_aircraft_delay"
+                      ],
+                      "as": "n",
+                      "in": {
+                        "$and": [
+                          {
+                            "$isNumber": "$$n"
+                          },
+                          {
+                            "$gte": [
+                              "$$n",
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$lte": [
+                  {
+                    "$add": [
+                      "$arr_cancelled",
+                      "$arr_diverted",
+                      "$arr_del15"
+                    ]
+                  },
+                  "$arr_flights"
+                ]
+              },
+              {
+                "$eq": [
+                  "$arr_delay",
+                  {
+                    "$add": [
+                      "$carrier_delay",
+                      "$weather_delay",
+                      "$nas_delay",
+                      "$security_delay",
+                      "$late_aircraft_delay"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$facet": {
+          "carrier": [
+            {
+              "$group": {
+                "_id": "$carrier",
+                "names": {
+                  "$addToSet": "$carrier_name"
+                }
+              }
+            },
+            {
+              "$match": {
+                "$or": [
+                  {
+                    "names.1": {
+                      "$exists": true
+                    }
+                  },
+                  {
+                    "names": {
+                      "$in": [
+                        null,
+                        ""
+                      ]
+                    }
+                  },
+                  {
+                    "names.0": {
+                      "$exists": false
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$count": "variants"
+            }
+          ],
+          "airport": [
+            {
+              "$group": {
+                "_id": "$airport",
+                "names": {
+                  "$addToSet": "$airport_name"
+                }
+              }
+            },
+            {
+              "$match": {
+                "$or": [
+                  {
+                    "names.1": {
+                      "$exists": true
+                    }
+                  },
+                  {
+                    "names": {
+                      "$in": [
+                        null,
+                        ""
+                      ]
+                    }
+                  },
+                  {
+                    "names.0": {
+                      "$exists": false
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$count": "variants"
+            }
+          ]
+        }
+      }
+    ],
+    "output": [
+      {
+        "carrier": [],
+        "airport": []
+      }
+    ]
+  },
+  "source": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$and": [
+              {
+                "$in": [
+                  "$month",
+                  [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                ]
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$carrier",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z0-9]{2}$"
+                }
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$airport",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z]{3}$"
+                }
+              },
+              {
+                "$allElementsTrue": [
+                  {
+                    "$map": {
+                      "input": [
+                        "$arr_flights",
+                        "$arr_cancelled",
+                        "$arr_diverted",
+                        "$arr_del15",
+                        "$arr_delay",
+                        "$carrier_delay",
+                        "$weather_delay",
+                        "$nas_delay",
+                        "$security_delay",
+                        "$late_aircraft_delay"
+                      ],
+                      "as": "n",
+                      "in": {
+                        "$and": [
+                          {
+                            "$isNumber": "$$n"
+                          },
+                          {
+                            "$gte": [
+                              "$$n",
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$lte": [
+                  {
+                    "$add": [
+                      "$arr_cancelled",
+                      "$arr_diverted",
+                      "$arr_del15"
+                    ]
+                  },
+                  "$arr_flights"
+                ]
+              },
+              {
+                "$eq": [
+                  "$arr_delay",
+                  {
+                    "$add": [
+                      "$carrier_delay",
+                      "$weather_delay",
+                      "$nas_delay",
+                      "$security_delay",
+                      "$late_aircraft_delay"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": null,
+          "rows": {
+            "$sum": 1
+          },
+          "scheduled": {
+            "$sum": "$arr_flights"
+          },
+          "cancel": {
+            "$sum": "$arr_cancelled"
+          },
+          "divert": {
+            "$sum": "$arr_diverted"
+          },
+          "late": {
+            "$sum": "$arr_del15"
+          },
+          "minutes": {
+            "$sum": "$arr_delay"
+          },
+          "inbound": {
+            "$sum": "$late_aircraft_delay"
+          }
+        }
+      }
+    ],
+    "output": [
+      {
+        "_id": null,
+        "rows": 19928,
+        "scheduled": 5995305,
+        "cancel": 103052,
+        "divert": 14117,
+        "late": 1010315,
+        "minutes": 66612752,
+        "inbound": 23479741
+      }
+    ]
+  },
+  "carriers": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$and": [
+              {
+                "$in": [
+                  "$month",
+                  [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                ]
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$carrier",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z0-9]{2}$"
+                }
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$airport",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z]{3}$"
+                }
+              },
+              {
+                "$allElementsTrue": [
+                  {
+                    "$map": {
+                      "input": [
+                        "$arr_flights",
+                        "$arr_cancelled",
+                        "$arr_diverted",
+                        "$arr_del15",
+                        "$arr_delay",
+                        "$carrier_delay",
+                        "$weather_delay",
+                        "$nas_delay",
+                        "$security_delay",
+                        "$late_aircraft_delay"
+                      ],
+                      "as": "n",
+                      "in": {
+                        "$and": [
+                          {
+                            "$isNumber": "$$n"
+                          },
+                          {
+                            "$gte": [
+                              "$$n",
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$lte": [
+                  {
+                    "$add": [
+                      "$arr_cancelled",
+                      "$arr_diverted",
+                      "$arr_del15"
+                    ]
+                  },
+                  "$arr_flights"
+                ]
+              },
+              {
+                "$eq": [
+                  "$arr_delay",
+                  {
+                    "$add": [
+                      "$carrier_delay",
+                      "$weather_delay",
+                      "$nas_delay",
+                      "$security_delay",
+                      "$late_aircraft_delay"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$carrier",
+          "rows": {
+            "$sum": 1
+          },
+          "scheduled": {
+            "$sum": "$arr_flights"
+          },
+          "cancel": {
+            "$sum": "$arr_cancelled"
+          },
+          "divert": {
+            "$sum": "$arr_diverted"
+          },
+          "late": {
+            "$sum": "$arr_del15"
+          },
+          "minutes": {
+            "$sum": "$arr_delay"
+          },
+          "inbound": {
+            "$sum": "$late_aircraft_delay"
+          }
+        }
+      },
+      {
+        "$match": {
+          "scheduled": {
+            "$gte": 100000
+          }
+        }
+      },
+      {
+        "$set": {
+          "pct": {
+            "$multiply": [
+              100,
+              {
+                "$divide": [
+                  "$cancel",
+                  "$scheduled"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$sort": {
+          "pct": -1,
+          "_id": 1
+        }
+      },
+      {
+        "$project": {
+          "scheduled": 1,
+          "cancel": 1,
+          "pct": {
+            "$round": [
+              "$pct",
+              3
+            ]
+          }
+        }
+      }
+    ],
+    "output": [
+      {
+        "_id": "G4",
+        "scheduled": 115881,
+        "cancel": 3829,
+        "pct": 3.304
+      },
+      {
+        "_id": "YV",
+        "scheduled": 159809,
+        "cancel": 4818,
+        "pct": 3.015
+      },
+      {
+        "_id": "NK",
+        "scheduled": 191361,
+        "cancel": 5661,
+        "pct": 2.958
+      },
+      {
+        "_id": "AA",
+        "scheduled": 736397,
+        "cancel": 16476,
+        "pct": 2.237
+      },
+      {
+        "_id": "MQ",
+        "scheduled": 255710,
+        "cancel": 5700,
+        "pct": 2.229
+      },
+      {
+        "_id": "WN",
+        "scheduled": 1064640,
+        "cancel": 23505,
+        "pct": 2.208
+      },
+      {
+        "_id": "QX",
+        "scheduled": 111628,
+        "cancel": 2096,
+        "pct": 1.878
+      },
+      {
+        "_id": "OO",
+        "scheduled": 753414,
+        "cancel": 13409,
+        "pct": 1.78
+      },
+      {
+        "_id": "YX",
+        "scheduled": 333063,
+        "cancel": 5850,
+        "pct": 1.756
+      },
+      {
+        "_id": "AS",
+        "scheduled": 188955,
+        "cancel": 3217,
+        "pct": 1.703
+      },
+      {
+        "_id": "B6",
+        "scheduled": 202702,
+        "cancel": 3299,
+        "pct": 1.628
+      },
+      {
+        "_id": "F9",
+        "scheduled": 137055,
+        "cancel": 1926,
+        "pct": 1.405
+      },
+      {
+        "_id": "UA",
+        "scheduled": 446837,
+        "cancel": 6107,
+        "pct": 1.367
+      },
+      {
+        "_id": "OH",
+        "scheduled": 222611,
+        "cancel": 2278,
+        "pct": 1.023
+      },
+      {
+        "_id": "DL",
+        "scheduled": 747998,
+        "cancel": 3631,
+        "pct": 0.485
+      },
+      {
+        "_id": "9E",
+        "scheduled": 266702,
+        "cancel": 986,
+        "pct": 0.37
+      }
+    ]
+  },
+  "airports": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$and": [
+              {
+                "$in": [
+                  "$month",
+                  [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                ]
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$carrier",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z0-9]{2}$"
+                }
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$airport",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z]{3}$"
+                }
+              },
+              {
+                "$allElementsTrue": [
+                  {
+                    "$map": {
+                      "input": [
+                        "$arr_flights",
+                        "$arr_cancelled",
+                        "$arr_diverted",
+                        "$arr_del15",
+                        "$arr_delay",
+                        "$carrier_delay",
+                        "$weather_delay",
+                        "$nas_delay",
+                        "$security_delay",
+                        "$late_aircraft_delay"
+                      ],
+                      "as": "n",
+                      "in": {
+                        "$and": [
+                          {
+                            "$isNumber": "$$n"
+                          },
+                          {
+                            "$gte": [
+                              "$$n",
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$lte": [
+                  {
+                    "$add": [
+                      "$arr_cancelled",
+                      "$arr_diverted",
+                      "$arr_del15"
+                    ]
+                  },
+                  "$arr_flights"
+                ]
+              },
+              {
+                "$eq": [
+                  "$arr_delay",
+                  {
+                    "$add": [
+                      "$carrier_delay",
+                      "$weather_delay",
+                      "$nas_delay",
+                      "$security_delay",
+                      "$late_aircraft_delay"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$airport",
+          "rows": {
+            "$sum": 1
+          },
+          "scheduled": {
+            "$sum": "$arr_flights"
+          },
+          "cancel": {
+            "$sum": "$arr_cancelled"
+          },
+          "divert": {
+            "$sum": "$arr_diverted"
+          },
+          "late": {
+            "$sum": "$arr_del15"
+          },
+          "minutes": {
+            "$sum": "$arr_delay"
+          },
+          "inbound": {
+            "$sum": "$late_aircraft_delay"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "inbound": -1,
+          "_id": 1
+        }
+      },
+      {
+        "$limit": 5
+      }
+    ],
+    "output": [
+      {
+        "_id": "DFW",
+        "rows": 145,
+        "scheduled": 280342,
+        "cancel": 9254,
+        "divert": 1226,
+        "late": 52065,
+        "minutes": 4318176,
+        "inbound": 1657163
+      },
+      {
+        "_id": "ORD",
+        "rows": 150,
+        "scheduled": 240928,
+        "cancel": 4890,
+        "divert": 599,
+        "late": 38482,
+        "minutes": 3171615,
+        "inbound": 1047877
+      },
+      {
+        "_id": "DEN",
+        "rows": 120,
+        "scheduled": 261236,
+        "cancel": 5829,
+        "divert": 897,
+        "late": 47903,
+        "minutes": 3249621,
+        "inbound": 933737
+      },
+      {
+        "_id": "PHX",
+        "rows": 159,
+        "scheduled": 160618,
+        "cancel": 2054,
+        "divert": 268,
+        "late": 26004,
+        "minutes": 1786279,
+        "inbound": 776391
+      },
+      {
+        "_id": "ATL",
+        "rows": 168,
+        "scheduled": 313292,
+        "cancel": 2161,
+        "divert": 405,
+        "late": 35147,
+        "minutes": 2387961,
+        "inbound": 749736
+      }
+    ]
+  },
+  "checks": {
+    "pipeline": [
+      {
+        "$match": {
+          "year": 2021
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$and": [
+              {
+                "$in": [
+                  "$month",
+                  [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                ]
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$carrier",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z0-9]{2}$"
+                }
+              },
+              {
+                "$regexMatch": {
+                  "input": {
+                    "$ifNull": [
+                      "$airport",
+                      ""
+                    ]
+                  },
+                  "regex": "^[A-Z]{3}$"
+                }
+              },
+              {
+                "$allElementsTrue": [
+                  {
+                    "$map": {
+                      "input": [
+                        "$arr_flights",
+                        "$arr_cancelled",
+                        "$arr_diverted",
+                        "$arr_del15",
+                        "$arr_delay",
+                        "$carrier_delay",
+                        "$weather_delay",
+                        "$nas_delay",
+                        "$security_delay",
+                        "$late_aircraft_delay"
+                      ],
+                      "as": "n",
+                      "in": {
+                        "$and": [
+                          {
+                            "$isNumber": "$$n"
+                          },
+                          {
+                            "$gte": [
+                              "$$n",
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$lte": [
+                  {
+                    "$add": [
+                      "$arr_cancelled",
+                      "$arr_diverted",
+                      "$arr_del15"
+                    ]
+                  },
+                  "$arr_flights"
+                ]
+              },
+              {
+                "$eq": [
+                  "$arr_delay",
+                  {
+                    "$add": [
+                      "$carrier_delay",
+                      "$weather_delay",
+                      "$nas_delay",
+                      "$security_delay",
+                      "$late_aircraft_delay"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$facet": {
+          "carrier": [
+            {
+              "$group": {
+                "_id": "$carrier",
+                "rows": {
+                  "$sum": 1
+                },
+                "scheduled": {
+                  "$sum": "$arr_flights"
+                },
+                "cancel": {
+                  "$sum": "$arr_cancelled"
+                },
+                "divert": {
+                  "$sum": "$arr_diverted"
+                },
+                "late": {
+                  "$sum": "$arr_del15"
+                },
+                "minutes": {
+                  "$sum": "$arr_delay"
+                },
+                "inbound": {
+                  "$sum": "$late_aircraft_delay"
+                }
+              }
+            },
+            {
+              "$group": {
+                "_id": null,
+                "groups": {
+                  "$sum": 1
+                },
+                "rows": {
+                  "$sum": "$rows"
+                },
+                "scheduled": {
+                  "$sum": "$scheduled"
+                },
+                "cancel": {
+                  "$sum": "$cancel"
+                },
+                "divert": {
+                  "$sum": "$divert"
+                },
+                "late": {
+                  "$sum": "$late"
+                },
+                "minutes": {
+                  "$sum": "$minutes"
+                },
+                "inbound": {
+                  "$sum": "$inbound"
+                }
+              }
+            }
+          ],
+          "airport": [
+            {
+              "$group": {
+                "_id": "$airport",
+                "rows": {
+                  "$sum": 1
+                },
+                "scheduled": {
+                  "$sum": "$arr_flights"
+                },
+                "cancel": {
+                  "$sum": "$arr_cancelled"
+                },
+                "divert": {
+                  "$sum": "$arr_diverted"
+                },
+                "late": {
+                  "$sum": "$arr_del15"
+                },
+                "minutes": {
+                  "$sum": "$arr_delay"
+                },
+                "inbound": {
+                  "$sum": "$late_aircraft_delay"
+                }
+              }
+            },
+            {
+              "$group": {
+                "_id": null,
+                "groups": {
+                  "$sum": 1
+                },
+                "rows": {
+                  "$sum": "$rows"
+                },
+                "scheduled": {
+                  "$sum": "$scheduled"
+                },
+                "cancel": {
+                  "$sum": "$cancel"
+                },
+                "divert": {
+                  "$sum": "$divert"
+                },
+                "late": {
+                  "$sum": "$late"
+                },
+                "minutes": {
+                  "$sum": "$minutes"
+                },
+                "inbound": {
+                  "$sum": "$inbound"
+                }
+              }
+            }
+          ],
+          "months": [
+            {
+              "$group": {
+                "_id": "$month",
+                "rows": {
+                  "$sum": 1
+                },
+                "scheduled": {
+                  "$sum": "$arr_flights"
+                },
+                "cancel": {
+                  "$sum": "$arr_cancelled"
+                },
+                "divert": {
+                  "$sum": "$arr_diverted"
+                },
+                "late": {
+                  "$sum": "$arr_del15"
+                },
+                "minutes": {
+                  "$sum": "$arr_delay"
+                },
+                "inbound": {
+                  "$sum": "$late_aircraft_delay"
+                }
+              }
+            },
+            {
+              "$group": {
+                "_id": null,
+                "groups": {
+                  "$sum": 1
+                },
+                "rows": {
+                  "$sum": "$rows"
+                },
+                "scheduled": {
+                  "$sum": "$scheduled"
+                },
+                "cancel": {
+                  "$sum": "$cancel"
+                },
+                "divert": {
+                  "$sum": "$divert"
+                },
+                "late": {
+                  "$sum": "$late"
+                },
+                "minutes": {
+                  "$sum": "$minutes"
+                },
+                "inbound": {
+                  "$sum": "$inbound"
+                }
+              }
+            }
+          ],
+          "floor50": [
+            {
+              "$group": {
+                "_id": "$carrier",
+                "rows": {
+                  "$sum": 1
+                },
+                "scheduled": {
+                  "$sum": "$arr_flights"
+                },
+                "cancel": {
+                  "$sum": "$arr_cancelled"
+                },
+                "divert": {
+                  "$sum": "$arr_diverted"
+                },
+                "late": {
+                  "$sum": "$arr_del15"
+                },
+                "minutes": {
+                  "$sum": "$arr_delay"
+                },
+                "inbound": {
+                  "$sum": "$late_aircraft_delay"
+                }
+              }
+            },
+            {
+              "$match": {
+                "scheduled": {
+                  "$gte": 50000
+                }
+              }
+            },
+            {
+              "$set": {
+                "pct": {
+                  "$multiply": [
+                    100,
+                    {
+                      "$divide": [
+                        "$cancel",
+                        "$scheduled"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "$sort": {
+                "pct": -1,
+                "_id": 1
+              }
+            },
+            {
+              "$project": {
+                "scheduled": 1,
+                "cancel": 1,
+                "pct": {
+                  "$round": [
+                    "$pct",
+                    3
+                  ]
+                }
+              }
+            },
+            {
+              "$limit": 3
+            }
+          ]
+        }
+      }
+    ],
+    "output": [
+      {
+        "carrier": [
+          {
+            "_id": null,
+            "groups": 17,
+            "rows": 19928,
+            "scheduled": 5995305,
+            "cancel": 103052,
+            "divert": 14117,
+            "late": 1010315,
+            "minutes": 66612752,
+            "inbound": 23479741
+          }
+        ],
+        "airport": [
+          {
+            "_id": null,
+            "groups": 371,
+            "rows": 19928,
+            "scheduled": 5995305,
+            "cancel": 103052,
+            "divert": 14117,
+            "late": 1010315,
+            "minutes": 66612752,
+            "inbound": 23479741
+          }
+        ],
+        "months": [
+          {
+            "_id": null,
+            "groups": 12,
+            "rows": 19928,
+            "scheduled": 5995305,
+            "cancel": 103052,
+            "divert": 14117,
+            "late": 1010315,
+            "minutes": 66612752,
+            "inbound": 23479741
+          }
+        ],
+        "floor50": [
+          {
+            "_id": "G4",
+            "scheduled": 115881,
+            "cancel": 3829,
+            "pct": 3.304
+          },
+          {
+            "_id": "YV",
+            "scheduled": 159809,
+            "cancel": 4818,
+            "pct": 3.015
+          },
+          {
+            "_id": "NK",
+            "scheduled": 191361,
+            "cancel": 5661,
+            "pct": 2.958
+          }
+        ]
+      }
+    ]
+  }
+}

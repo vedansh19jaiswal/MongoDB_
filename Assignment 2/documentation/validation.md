@@ -45,19 +45,14 @@ The [course checklist](https://adityadua.com/BDMA/assignments.html#data-quality)
 
 The existing Atlas collection is sufficient. To reconstruct the business fields independently, obtain the monthly all-airports, all-carriers delay-cause CSV from BTS for 2021, with one header row. Preserve it unchanged as data/raw/bts.csv. Use the full historical window for comparable year profiles. Revised releases may differ. The helper normalizes headers and numeric types and derives a missing-value diagnostic. It cannot reproduce undocumented upstream flags exactly.
 
-Run from the Assignment 2 directory with Python 3, MongoDB Database Tools and a local MongoDB server. Use a new empty database to avoid duplicating records.
+Run from the assignment2 directory with Python 3, MongoDB Database Tools and a local MongoDB server. Use a new empty database to avoid duplicating records.
 
 ```sh
-python queries/prepare.py data/raw/bts.csv > data/cleaned/typed.ndjson
-mongoimport --db airline_analysis --collection airline_delay_monthly --file data/cleaned/typed.ndjson
+python queries/prepare.py data/raw/bts.csv data/cleaned/typed.ndjson
+mongoimport --stopOnError --db airline_analysis --collection airline_delay_monthly --file data/cleaned/typed.ndjson
 mongosh --file queries/analysis.js
 ```
 
-The typed file still includes questionable rows for auditing. To materialize the cleaned version from the same input, run the following in mongosh after loading the script, using the same clean stages defined at its top if running separately.
+The converter preserves rows. MongoDB applies the actual exclusions. Use standalone mongosh for script files. For a saved collection, run `mongosh --file queries/clean_mongodb.js` once on a local copy. The read-only analysis derives the same cleaned population directly from the source.
 
-```js
-// From the script scope, optionally append this line to a local copy.
-m.aggregate(clean).forEach(row => print(EJSON.stringify(row)))
-```
-
-Check the key count and excluded rows before using a different vintage. Stop and investigate if duplicates appear. A year-only import naturally has a shorter coverage profile.
+The Atlas analysis used the full historical collection. A 2021-only reload can reproduce the study period but cannot reproduce other years. Diagnostic flags and name checks depend on which fields the export includes. The reduced local copy used for screenshots contains keys and required measures. Use the full source for the name checks. Compare [the independent checks](../outputs/verification.md) with the recorded version before reusing any ranking.
