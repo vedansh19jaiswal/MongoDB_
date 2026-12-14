@@ -22,11 +22,27 @@ Deliberate defects include inconsistent text and date formats, invalid quantitie
 | Products | [40](products_raw.json) | [40](products_clean.json) | Standardized categories |
 | Orders | [1,515](orders_raw.json) | [1,485](orders_clean.json) | Removed 15 copies and 15 unusable orders |
 
-## Run from the Assignment 1 folder
+## Primary workflow · MongoDB cleaning
+
+[Ten Compass screenshots](screenshots/MongoDB-Cleaning.pdf) · [Runnable cleaning pipeline](queries/clean_mongodb.js) · [Comparison with the original database](queries/compare.js)
+
+From the Assignment 1 folder on a fresh local MongoDB server run the following with standalone mongosh. The committed raw files are sufficient. No Python step is required.
+
+```sh
+mongosh --quiet --file queries/clean_mongodb.js
+mongosh --quiet --file queries/01_basic_queries.js
+mongosh --quiet --file queries/02_data_validation.js
+```
+
+The first script creates RetailKart_A1_Review and stops before writing if its target collections exist. In Compass the same arrays were imported together as a single raw document. This small fixture fits below MongoDB’s document size limit and preserves duplicated order IDs for inspection. The standalone loader reads the three arrays directly. Only MongoDB aggregation stages change the data. The next two scripts query the rebuilt collections.
+
+Pages 1–2 establish the raw counts and 15 identical duplicate copies. Pages 3–4 normalize cities, dates and categories. Pages 5–7 retain one copy per ID, parse timestamps, join customers and products, repair lines and rebuild baskets with $out. Pages 8–9 show the repeated checks. Page 10 compares every record to the earlier BDA-k snapshot. Run compare.js only when that reference database is available.
+
+## Optional Python comparison and baseline import
 
 1. For an offline rebuild, use Python 3.13 and run `python scripts/run_all.py`. It writes to data/, checks the cleaned records and compares all six rebuilt JSON arrays with the submitted snapshots. Expect six matches. The committed snapshots remain unchanged.
-2. For a fresh local MongoDB server with standalone mongosh, run the first command below once. It reads the committed cleaned files, parses dates with EJSON, creates the collections and inserts the documents. It stops if a target collection exists. Skip this step for the existing **BDA-k** database.
-3. Run the remaining two commands for the analysis and validation. In Compass, paste the query blocks into the embedded shell individually. The import script needs standalone mongosh.
+2. For a fresh local MongoDB server with standalone mongosh, run the first command below once. It reads the committed cleaned files, parses dates with EJSON, creates the collections and inserts the documents. It stops if a target collection exists. Skip this step for the existing **BDA-k** database. The baseline is used only for comparison.
+3. The remaining two commands use the MongoDB rebuild from the primary workflow. In Compass, paste the query blocks into the embedded shell individually. The import script needs standalone mongosh.
 
 ```sh
 mongosh --quiet --file queries/00_create_insert.js

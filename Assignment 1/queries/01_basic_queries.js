@@ -1,6 +1,6 @@
 // Run in mongosh. All operations are read-only.
 {
-  const d = db.getSiblingDB("BDA-k");
+  const d = db.getSiblingDB("RetailKart_A1_Review");
   const result = {
     counts: [d.customers, d.products, d.orders].map(c => c.countDocuments({})),
     customer: d.customers.find({_id:"C001"}, {_id:1,sector:1,segment:1}).toArray(),

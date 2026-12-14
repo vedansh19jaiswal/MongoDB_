@@ -1,15 +1,30 @@
-# Cleaning & Validation Log (Assignment 1)
+# MongoDB cleaning results
+
+[Compass captures](../screenshots/MongoDB-Cleaning.pdf) · [Aggregation script](../queries/clean_mongodb.js)
+
+| Stage | Orders remaining | Reason for change |
+|---|---:|---|
+| Raw | 1,515 | All copies retained for audit |
+| Unique IDs | 1,500 | 15 identical extras, zero conflicting copies |
+| Valid date | 1,496 | Four future dates |
+| Matched customer | 1,487 | Nine invalid references |
+| Rebuilt baskets | 1,485 | Two orders without valid items |
+
+MongoDB reduced 4,505 raw lines to 4,415. String quantities fell from 20 to zero, nonpositive quantities from six to zero, nonpositive prices from three to zero and unmatched products from seven to zero. All basket totals reconciled. The comparison against BDA-k matched all three collections by ID and document value.
+
+## Independent Python comparison
+
 
 Raw data is SYNTHETIC with injected defects (see 01_generate_raw.py). Counts below are measured by 02_clean_validate.py.
 
-## Record counts
+### Record counts
 | Collection | Raw | Clean |
 |---|---|---|
 | customers | 200 | 200 |
 | products | 40 | 40 |
 | orders | 1515 | 1485 |
 
-## Checks: before vs after
+### Checks: before vs after
 | Check | Before | After |
 |---|---|---|
 | duplicate order _ids (extra copies) | 15 | 0 |
@@ -39,7 +54,7 @@ Raw data is SYNTHETIC with injected defects (see 01_generate_raw.py). Counts bel
 | missing or blank names | 0 | 0 |
 | duplicate product within basket | 0 | 0 |
 
-## Records removed (unrepairable)
+### Records removed (unrepairable)
 | Reason | Orders removed |
 |---|---|
 | duplicate copies | 15 |
@@ -47,7 +62,7 @@ Raw data is SYNTHETIC with injected defects (see 01_generate_raw.py). Counts bel
 | future/unparseable order_ts (cannot repair) | 4 |
 | orders left with zero valid items | 2 |
 
-## Records repaired
+### Records repaired
 | Repair | Count |
 |---|---|
 | order_ts: dd/mm/yyyy converted to datetime | 30 |
@@ -57,16 +72,16 @@ Raw data is SYNTHETIC with injected defects (see 01_generate_raw.py). Counts bel
 | items: unit_price 0 -> catalogue price | 3 |
 | items removed: qty <= 0 | 6 |
 
-## Other actions
+### Other actions
 - Products: trimmed whitespace and mapped category spelling/case variants to 8 canonical names.
 - Customers: city variants standardized; missing city -> Unknown; signup_date stored as a date.
 
-## Deliberate non-actions
+### Deliberate non-actions
 - delivery_minutes null for cancelled orders is valid; it is not imputed.
 - Large orders were not removed as outliers.
 - Removed orders are not recoverable from the clean file; raw files are retained.
 
-## How to read the counts
+### How to read the counts
 
 Raw checks include duplicate copies. Repairs apply in sequence after deduplication. The 31 alternative date strings include a duplicate, so 30 conversions were needed. Repairing or removing a line changes the basket total, explaining why 35 totals were recomputed despite 34 initial discrepancies. Issue counts overlap.
 

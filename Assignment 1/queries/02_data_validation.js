@@ -1,5 +1,5 @@
 {
-const d = db.getSiblingDB("BDA-k");
+const d = db.getSiblingDB("RetailKart_A1_Review");
 // RetailKart — Assignment 1
 // Data-quality validation commands.
 // Run these in mongosh or adapt each filter/stage in MongoDB Compass.

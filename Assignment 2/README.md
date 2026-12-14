@@ -60,6 +60,14 @@ After validation, group by destination across all months and airlines. Sum minut
 
 The source query sums cleaned documents once. Three separate branches group and re-sum before any ranking filters. Every difference is zero. The carrier table excludes 60,542 schedules and 264 cancellations. The five airports account for 5,164,904 late-aircraft minutes, leaving 18,314,837 elsewhere. This tests aggregation consistency within Atlas. It cannot detect omissions in the original import.
 
+## Cleaning evidence
+
+[MongoDB cleaning script](queries/clean_mongodb.js) · [Three additional Compass snips](screenshots/MongoDB-Cleaning.pdf) · [Python comparison](queries/compare_cleaning.py)
+
+The main analysis applies MongoDB filters directly. To save a separate checked collection, run `mongosh --quiet --file queries/clean_mongodb.js` from Assignment 2 on a local copy of airline_analysis.airline_delay_monthly. The script uses the same rules as analysis.js and stops if validated_2021 already exists. Page 1 shows the accepted and rejected groups, page 2 the saved totals and page 3 the 19,928 unique business keys. The original source remains unchanged.
+
+For an optional independent check, run `python queries/compare_cleaning.py data/cleaned/typed.ndjson comparison.ndjson` with a new output filename. A JSON array export with plain numeric fields also works. The Python check on the same 2021 Atlas extract retained 19,928 of 19,954 rows and matched MongoDB on 5,995,305 flights, 103,052 cancellations and 23,479,741 late-aircraft minutes.
+
 ## Reproduce
 
 The input is the existing Atlas collection **airline_analysis.airline_delay_monthly**. Assignment 1 used RetailKart. The provisional 2025 route study was replaced because the extract ends in May 2022 and has only destination codes. Calendar 2021 is the latest complete year and includes unusual pandemic-era operating conditions.
