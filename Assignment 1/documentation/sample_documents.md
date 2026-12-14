@@ -1,61 +1,73 @@
-# Sample Documents
+# One linked basket
 
-The following representative documents are transcribed from examples inspected in MongoDB Compass and the field values recorded during the assignment. They illustrate the document structure; they are not a complete export of any collection.
+Order O00771 references customer C132. Its first item refers to product P022. The three records below come from the cleaned Extended JSON files. MongoDB reads the $date wrappers as BSON dates.
 
-## 1. Customer document
+## customers
 
-Collection: `customers`
-
-```javascript
+```json
 {
-  _id: "C001",
-  name: "Customer 001",
-  city: "Gurugram",
-  sector: "Sector 29",
-  segment: "Student",
-  signup_date: ISODate("2026-05-26T00:00:00.000Z")
+  "_id": "C132",
+  "name": "Customer 132",
+  "city": "Gurugram",
+  "sector": "Sector 29",
+  "segment": "Premium",
+  "signup_date": {
+    "$date": "2026-02-27T00:00:00Z"
+  }
 }
 ```
 
-## 2. Product document
+## products
 
-Collection: `products`
-
-```javascript
+```json
 {
-  _id: "P001",
-  name: "Milk 500ml",
-  category: "Dairy",
-  unit_price: 28,
-  mrp: 31
+  "_id": "P022",
+  "name": "Rice 1kg",
+  "category": "Staples",
+  "unit_price": 554,
+  "mrp": 609
 }
 ```
 
-## 3. Order document
+## orders
 
-Collection: `orders`
-
-```javascript
+```json
 {
-  _id: "O00417",
-  customer_id: "C052",
-  order_ts: ISODate("2026-09-25T21:04:30.000Z"),
-  status: "Delivered",
-  payment_mode: "COD",
-  delivery_minutes: 14,
-  items: [
+  "_id": "O00771",
+  "customer_id": "C132",
+  "order_ts": {
+    "$date": "2026-09-05T11:09:22Z"
+  },
+  "status": "Delivered",
+  "payment_mode": "Card",
+  "delivery_minutes": 26,
+  "items": [
     {
-      product_id: "P032",
-      qty: 4,
-      unit_price: 37
+      "product_id": "P022",
+      "qty": 4,
+      "unit_price": 554
+    },
+    {
+      "product_id": "P030",
+      "qty": 1,
+      "unit_price": 106
+    },
+    {
+      "product_id": "P009",
+      "qty": 3,
+      "unit_price": 329
+    },
+    {
+      "product_id": "P018",
+      "qty": 1,
+      "unit_price": 22
+    },
+    {
+      "product_id": "P020",
+      "qty": 4,
+      "unit_price": 150
     }
   ],
-  order_total: 1097
+  "order_total": 3931
 }
 ```
-
-**Important:** The order above is a structural example assembled from the field names and observed example values recorded during inspection; the full original order document was not captured in the available notes. Use the Compass screenshot or original JSON export as the authoritative complete sample before submission if exact document-level fidelity is required.
-
-## 4. Data-quality example: null delivery time
-
-Validation identified 109 orders where `delivery_minutes` is explicitly BSON `null`. This is a validation finding, not a replacement sample order. The original records have not been modified.

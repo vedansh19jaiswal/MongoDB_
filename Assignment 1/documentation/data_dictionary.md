@@ -1,53 +1,28 @@
-# Data Dictionary
+# RetailKart data dictionary
 
-This dictionary describes the fields observed in representative documents inspected in MongoDB Compass. It records observed BSON types where verified and does not claim collection-wide type consistency unless explicitly stated.
+These rules describe the cleaned synthetic snapshot. All fields must exist. Only delivery_minutes allows null. All monetary amounts are whole Indian rupees (INR). Dates use BSON Date via Extended JSON, with UTC as the storage convention. Numeric fields below are integer-valued. No specific BSON numeric subtype is required.
 
-## customers
-
-| Field | Observed example | Meaning | Observed BSON type |
+| Collection | Field | Type | Meaning and allowed values |
 |---|---|---|---|
-| `_id` | `"C001"` | Customer identifier | String |
-| `name` | `"Customer 001"` | Customer name | String |
-| `city` | `"Gurugram"` | Customer city | String |
-| `sector` | `"Sector 29"` | Locality / sector | String |
-| `segment` | `"Student"` | Customer segment | String |
-| `signup_date` | `ISODate("2026-05-26T00:00:00.000Z")` | Registration date | BSON Date (observed in Compass) |
-
-## products
-
-| Field | Observed example | Meaning | Observed BSON type |
-|---|---|---|---|
-| `_id` | `"P001"` | Product identifier | String |
-| `name` | `"Milk 500ml"` | Product name | String |
-| `category` | `"Dairy"` | Product category | String |
-| `unit_price` | `28` | Selling price per unit | Numeric value (exact BSON numeric subtype not verified) |
-| `mrp` | `31` | Maximum retail price | Numeric value (exact BSON numeric subtype not verified) |
-
-## orders
-
-| Field | Observed example | Meaning | Observed BSON type |
-|---|---|---|---|
-| `_id` | `"O00417"` | Order identifier | String |
-| `customer_id` | `"C052"` | Reference to `customers._id` | String |
-| `order_ts` | `ISODate("2026-09-25T21:04:30.000Z")` | Order timestamp | BSON Date (observed in Compass) |
-| `status` | `"Delivered"` | Order status | String |
-| `payment_mode` | `"COD"` | Payment method | String |
-| `delivery_minutes` | `14` in one inspected document; `null` in 109 orders | Delivery duration in minutes | Numeric example and BSON Null values observed; complete type distribution not independently profiled |
-| `items` | Array of embedded documents | Products and quantities in the order | BSON Array |
-| `order_total` | `1097` | Total order value | Numeric value (exact BSON numeric subtype not verified) |
-
-### Embedded item fields
-
-| Field | Observed example | Meaning | Observed BSON type |
-|---|---|---|---|
-| `product_id` | `"P032"` | Reference to `products._id` | String |
-| `qty` | `4` | Quantity ordered | Numeric value (exact BSON numeric subtype not verified) |
-| `unit_price` | `37` | Unit price at order time | Numeric value (exact BSON numeric subtype not verified) |
-
-## BSON type notes
-
-- Compass displayed `signup_date` and `order_ts` as `ISODate(...)`, confirming BSON Date values in the inspected documents.
-- The identifier and descriptive examples above were observed as strings.
-- Numeric examples are described as numeric values; the exact BSON subtype (such as Int32, Int64, or Double) has not been profiled across each collection.
-- The delivery-time validation found 109 orders with an explicit BSON `null` value. The combined missing-or-null check also returned 109, and the separate explicit-null check returned 109.
-- This is an evidence-based dictionary of observed examples, not a claim that every document has been exhaustively type-profiled.
+| customers | _id | string | Unique customer key C001–C200 |
+| customers | name | string | Nonempty synthetic label Customer followed by three digits |
+| customers | city | string | Gurugram or Unknown for missing source city |
+| customers | sector | string | Sector 38, Sector 45, Sector 56, Sector 29, Sector 49, DLF Phase 3, Golf Course Road or Sohna Road |
+| customers | segment | string | Regular, Premium or Student |
+| customers | signup_date | date | Registration day at midnight, 1 Jan–8 Sep 2026 |
+| products | _id | string | Unique catalogue key P001–P040 |
+| products | name | string | Nonempty product and pack label |
+| products | category | string | Dairy, Snacks, Beverages, Fresh Produce, Staples, Personal Care, Household or Frozen |
+| products | unit_price | number | Positive catalogue price per pack, at most MRP |
+| products | mrp | number | Maximum retail price per pack, rounded from 110% of catalogue price |
+| orders | _id | string | Unique basket key O00001–O01500, gaps allowed after cleaning |
+| orders | customer_id | string | Existing customers._id |
+| orders | order_ts | date | Order placement time from 1 Sep through 30 Oct 2026, at or after registration |
+| orders | status | string | Delivered, Cancelled or Returned |
+| orders | payment_mode | string | UPI, Card, COD or Wallet |
+| orders | delivery_minutes | number or null | 8–35 minutes for delivered and returned orders. Null only for cancellations |
+| orders | items | array | One to five embedded lines with distinct products |
+| orders | items.product_id | string | Existing products._id |
+| orders | items.qty | number | 1–4 packs of this product |
+| orders | items.unit_price | number | Positive price per pack recorded at order time |
+| orders | order_total | number | Sum of quantity × price over retained lines, including cancelled and returned baskets |

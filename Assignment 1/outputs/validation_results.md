@@ -23,14 +23,14 @@ These are the results reported after running the corresponding checks in MongoDB
 | Orders with missing or null `delivery_minutes` | `orders` | 109 orders |
 | Orders with explicitly null `delivery_minutes` | `orders` | **109 orders** |
 
-## Delivery-time validation finding
+## Follow-up verification in Compass
 
-The Compass aggregation matched orders where `delivery_minutes` was missing or null, then counted the matches using `$count`. The reported result was **109 orders**. Inspection confirmed that at least one matching document contains `delivery_minutes: null`. Because the filter includes both missing and null values, the 109 matches should be described as missing-or-null, not all explicitly null. No records have been modified.
+Q19 found 109 explicit nulls. The [status breakdown](basic_results.json) identifies 109 cancellations and no other null durations. Missing fields = 109 combined − 109 explicit = 0. The combined invalid customer ID check was rerun and returned zero.
 
-## Customer ID validation note
+Q20 returned the following result.
 
-An earlier combined aggregation using an `$or` condition for missing, null, and empty `customer_id` values appeared to return 1,485 documents. This contradicted the separate Compass checks, so that combined result is not treated as a verified finding.
+```json
+{"invalidCustomer":0,"orderDates":1485,"signupDates":200,"lines":[{"_id":null,"lines":4415,"value":1048020}]}
+```
 
-## Interpretation
-
-The checks above found no duplicate order IDs, unmatched customer/product references, invalid item quantities, negative item prices, negative order totals, missing order totals, timestamp/name omissions, order-total reconciliation mismatches, or product selling prices above MRP. The delivery-time check identified 109 orders with missing or null delivery-time values, so the dataset should not be described as entirely clean.
+All 1,485 order timestamps and 200 signup dates have BSON date type. The sum of 4,415 extended line amounts equals the status totals of ₹77,943 + ₹941,976 + ₹28,101 = ₹1,048,020. This includes cancelled and returned baskets. It measures recorded basket value, not realized revenue.

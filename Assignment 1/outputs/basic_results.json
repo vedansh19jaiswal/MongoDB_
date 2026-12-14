@@ -1,0 +1,83 @@
+{
+  "counts": [
+    200,
+    40,
+    1485
+  ],
+  "customer": [
+    {
+      "_id": "C001",
+      "sector": "Sector 29",
+      "segment": "Student"
+    }
+  ],
+  "topDelivered": [
+    {
+      "_id": "O00771",
+      "customer_id": "C132",
+      "order_total": 3931
+    },
+    {
+      "_id": "O00426",
+      "customer_id": "C094",
+      "order_total": 3570
+    },
+    {
+      "_id": "O00125",
+      "customer_id": "C164",
+      "order_total": 3518
+    }
+  ],
+  "byStatus": [
+    {
+      "_id": "Cancelled",
+      "orders": 109,
+      "basketINR": 77943,
+      "nullTimes": 109
+    },
+    {
+      "_id": "Delivered",
+      "orders": 1332,
+      "basketINR": 941976,
+      "nullTimes": 0
+    },
+    {
+      "_id": "Returned",
+      "orders": 44,
+      "basketINR": 28101,
+      "nullTimes": 0
+    }
+  ],
+  "basket": [
+    {
+      "sector": "Sector 29",
+      "product": "Rice 1kg",
+      "qty": 4,
+      "lineINR": 2216
+    },
+    {
+      "sector": "Sector 29",
+      "product": "Popcorn 90g",
+      "qty": 3,
+      "lineINR": 987
+    },
+    {
+      "sector": "Sector 29",
+      "product": "Spinach 250g",
+      "qty": 4,
+      "lineINR": 600
+    },
+    {
+      "sector": "Sector 29",
+      "product": "Deodorant 150ml",
+      "qty": 1,
+      "lineINR": 106
+    },
+    {
+      "sector": "Sector 29",
+      "product": "Potato 1kg",
+      "qty": 1,
+      "lineINR": 22
+    }
+  ]
+}

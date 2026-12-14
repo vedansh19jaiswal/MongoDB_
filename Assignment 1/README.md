@@ -1,0 +1,52 @@
+# RetailKart | Assignment 1
+
+**MongoDB basics and data preparation** · Gurugram · 1 September–30 October 2026
+
+This synthetic quick-commerce exercise checks whether each order can be traced to a customer and its products, and whether the basket total can be reconstructed from individual lines. The cleaned dataset contains **200 customers, 40 products and 1,485 orders**.
+
+[Data dictionary](documentation/data_dictionary.md) · [Relationships](documentation/relationships.md) · [Linked sample documents](documentation/sample_documents.md) · [Cleaning log](documentation/cleaning_validation_log.md) · [Compass screenshots](screenshots/Screenshots.docx)
+
+## Source and generation
+
+The [Python generator](scripts/01_generate_raw.py) creates fictional records for this coursework using the standard library and seed 42. No external dataset, private customer records or third-party data licence is involved. No separate reuse licence is asserted.
+
+Each customer represents one account, each product one catalogue pack and each order one basket. The model assigns customers to eight localities and samples Regular, Premium and Student segments with weights 6:2:2. Each of eight categories has five products. Prices vary by a random factor from 0.8 to 1.2 around a sampled base price.
+
+The generator creates 1,500 baskets over 60 days, weighting evening hours more heavily. It samples one to five distinct products per basket and one to four packs per line. Delivered, Cancelled and Returned have sampling weights 90:7:3. These weights describe how the simulation works. Real retail performance cannot be inferred from them.
+
+Deliberate defects include inconsistent text and date formats, invalid quantities and references, future dates, altered totals and 15 copied orders. [The cleaning log](documentation/cleaning_validation_log.md) separates the raw checks from the repairs and repeated checks.
+
+| Collection | Original | Cleaned | Change |
+|---|---:|---:|---|
+| Customers | [200](customers_raw.json) | [200](customers_clean.json) | Normalized cities and dates |
+| Products | [40](products_raw.json) | [40](products_clean.json) | Standardized categories |
+| Orders | [1,515](orders_raw.json) | [1,485](orders_clean.json) | Removed 15 copies and 15 unusable orders |
+
+## Run from the Assignment 1 folder
+
+1. For an offline rebuild, use Python 3.13 and run `python scripts/run_all.py`. It writes to data/, checks the cleaned records and compares all six rebuilt JSON arrays with the submitted snapshots. Expect six matches. The committed snapshots remain unchanged.
+2. For a fresh local MongoDB server with standalone mongosh, run the first command below once. It reads the committed cleaned files, parses dates with EJSON, creates the collections and inserts the documents. It stops if a target collection exists. Skip this step for the existing **BDA-k** database.
+3. Run the remaining two commands for the analysis and validation. In Compass, paste the query blocks into the embedded shell individually. The import script needs standalone mongosh.
+
+```sh
+mongosh --quiet --file queries/00_create_insert.js
+mongosh --quiet --file queries/01_basic_queries.js
+mongosh --quiet --file queries/02_data_validation.js
+```
+
+## Results and interpretation
+
+[Basic queries](queries/01_basic_queries.js) · [Actual results](outputs/basic_results.json) · [Validation queries](queries/02_data_validation.js) · [Validation results](outputs/validation_results.md)
+
+The first commands count documents and project only customer C001’s ID, locality and segment. This returns Sector 29 and Student. Filtering for delivered orders before sorting by descending value returns O00771 (₹3,931), O00426 (₹3,570) and O00125 (₹3,518). The ID settles ties. The two lookups explain O00771 by linking the customer and all five products. Rice alone accounts for ₹2,216.
+
+| Status | Orders | Basket value (INR) | Null durations |
+|---|---:|---:|---:|
+| Delivered | 1,332 | 941,976 | 0 |
+| Cancelled | 109 | 77,943 | 109 |
+| Returned | 44 | 28,101 | 0 |
+| Total | 1,485 | 1,048,020 | 109 |
+
+All 109 null delivery times belong to cancelled orders. Replacing them with zero would artificially lower the average delivery duration. The 4,415 embedded lines reconcile to the same ₹1,048,020. Use the delivered subtotal for fulfilled basket value. The dataset contains no settlement or refund ledger.
+
+**AI disclosure.** AI assisted with the dataset and documentation. OpenAI Codex reviewed reproducibility, corrected scripts, ran MongoDB checks and documented results.

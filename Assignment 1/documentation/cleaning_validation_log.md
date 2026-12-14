@@ -1,58 +1,79 @@
-# Cleaning and Validation Log
+# Cleaning & Validation Log (Assignment 1)
 
-This log records checks executed in MongoDB Compass and the results reported for the RetailKart dataset. A result of zero means the executed query returned no matching documents.
+Raw data is SYNTHETIC with injected defects (see 01_generate_raw.py). Counts below are measured by 02_clean_validate.py.
 
-## Dataset counts
+## Record counts
+| Collection | Raw | Clean |
+|---|---|---|
+| customers | 200 | 200 |
+| products | 40 | 40 |
+| orders | 1515 | 1485 |
 
-| Check | Collection | Method | Observed result |
-|---|---|---|---:|
-| Document count | `customers` | Compass aggregation using `$count` | 200 |
-| Document count | `products` | Compass aggregation using `$count` | 40 |
-| Document count | `orders` | Compass aggregation using `$count` | 1,485 |
+## Checks: before vs after
+| Check | Before | After |
+|---|---|---|
+| duplicate order _ids (extra copies) | 15 | 0 |
+| product categories not in canonical list | 9 | 0 |
+| customers: city not 'Gurugram' (variants) | 27 | 0 |
+| customers: city missing | 12 | 0 |
+| orders: status not in {Delivered, Cancelled, Returned} | 62 | 0 |
+| orders: order_ts in non-ISO format (dd/mm/yyyy) | 31 | 0 |
+| orders: order_ts after 2026-12-13 (future) | 4 | 0 |
+| items: qty stored as string | 20 | 0 |
+| orders: order_total != sum(qty*unit_price) (as stored) | 34 | 0 |
+| items: qty <= 0 | 6 | 0 |
+| items: unit_price <= 0 | 3 | 0 |
+| orders: customer_id with no matching customer | 9 | 0 |
+| items: product_id with no matching product | 7 | 0 |
+| orders: with zero items | 0 | 0 |
+| delivered orders with null delivery_minutes (valid-missing check) | 0 | 0 |
+| cancelled orders with a delivery_minutes value | 0 | 0 |
+| duplicate customer IDs | 0 | 0 |
+| duplicate product IDs | 0 | 0 |
+| catalogue price or MRP invalid | 0 | 0 |
+| invalid customer segment | 0 | 0 |
+| unexpected payment mode | 0 | 0 |
+| non-cancelled duration outside 8-35 minutes | 0 | 0 |
+| missing delivery field | 0 | 0 |
+| orders before known signup | 0 | 0 |
+| missing or blank names | 0 | 0 |
+| duplicate product within basket | 0 | 0 |
 
-## Identifier and relationship checks
+## Records removed (unrepairable)
+| Reason | Orders removed |
+|---|---|
+| duplicate copies | 15 |
+| orders with unknown customer_id (cannot repair) | 9 |
+| future/unparseable order_ts (cannot repair) | 4 |
+| orders left with zero valid items | 2 |
 
-| Check | Collection / fields | Method | Observed result |
-|---|---|---|---:|
-| Duplicate order identifiers | `orders._id` | Group by `_id`, then match count greater than 1 | 0 duplicate groups |
-| Customer ID field exists | `orders.customer_id` | `$exists: true` filter | 1,485 documents |
-| Missing or null customer ID | `orders.customer_id` | `{ customer_id: null }` filter | 0 documents |
-| Empty customer ID | `orders.customer_id` | Empty-string filter | 0 documents |
-| Unmatched customer references | `orders.customer_id` → `customers._id` | `$lookup`, then match empty lookup arrays | 0 documents |
-| Unmatched product references | `orders.items.product_id` → `products._id` | Unwind items, `$lookup`, then match empty lookup arrays | 0 documents |
-| Missing, null, or empty item product ID | `orders.items.product_id` | Unwind items and match missing/null/empty values | 0 documents |
+## Records repaired
+| Repair | Count |
+|---|---|
+| order_ts: dd/mm/yyyy converted to datetime | 30 |
+| items: qty string -> int | 20 |
+| orders: order_total recomputed from items | 35 |
+| items removed: unknown product_id | 7 |
+| items: unit_price 0 -> catalogue price | 3 |
+| items removed: qty <= 0 | 6 |
 
-## Required-field checks
+## Other actions
+- Products: trimmed whitespace and mapped category spelling/case variants to 8 canonical names.
+- Customers: city variants standardized; missing city -> Unknown; signup_date stored as a date.
 
-| Check | Collection / field | Method | Observed result |
-|---|---|---|---:|
-| Missing, null, or empty order timestamp | `orders.order_ts` | Match missing/null/empty values | 0 documents |
-| Missing, null, or empty customer name | `customers.name` | Match missing/null/empty values | 0 documents |
-| Missing, null, or empty product name | `products.name` | Match missing/null/empty values | 0 documents |
-| Missing or null order total | `orders.order_total` | Match missing/null values | 0 documents |
-| Explicit null delivery time | `orders.delivery_minutes` | Match BSON type `null`, then count | **109 orders** |
-| Missing delivery-time field | `orders.delivery_minutes` | Difference between combined missing/null count and explicit-null count | **0 orders** |
+## Deliberate non-actions
+- delivery_minutes null for cancelled orders is valid; it is not imputed.
+- Large orders were not removed as outliers.
+- Removed orders are not recoverable from the clean file; raw files are retained.
 
-## Numeric and consistency checks
+## How to read the counts
 
-| Check | Collection / field | Method | Observed result |
-|---|---|---|---:|
-| Zero or negative item quantity | `orders.items.qty` | Unwind items and match `qty <= 0` | 0 documents |
-| Negative item unit price | `orders.items.unit_price` | Unwind items and match `unit_price < 0` | 0 documents |
-| Negative order total | `orders.order_total` | Match `order_total < 0` | 0 documents |
-| Order total reconciliation | `orders.order_total` and embedded items | Calculate sum of `qty × unit_price` and compare with `order_total` | 0 mismatched orders |
-| Selling price above MRP | `products.unit_price` and `products.mrp` | Compare fields using `$expr` and `$gt` | 0 documents |
+Raw checks include duplicate copies. Repairs apply in sequence after deduplication. The 31 alternative date strings include a duplicate, so 30 conversions were needed. Repairing or removing a line changes the basket total, explaining why 35 totals were recomputed despite 34 initial discrepancies. Issue counts overlap.
 
-## Cleaning finding and limitations
+The order count reconciles as 1,515 − 15 duplicate copies − 9 missing customer references − 4 future orders − 2 empty baskets = **1,485**. No customer or product was removed. Nine category labels and 27 city variants were standardized. Twelve missing cities became Unknown. The filter retains the fact that the city was unavailable. The synthetic catalogue is the price source for three zero-price lines. In real transactions a discount would require separate evidence.
 
-The delivery-time validation identified **109 orders with an explicit BSON null** in `delivery_minutes`. The combined check for missing or null values also returned 109, so the results indicate **0 orders with the field missing**. No corrective data changes have been made.
+All 109 null durations belong to cancellations. No delivery field is absent. The 1,332 delivered and 44 returned orders have durations within the generated range. Count only delivered orders when assessing successful delivery time.
 
-An earlier combined query for missing, null, or empty `customer_id` values appeared to return 1,485 documents. This conflicted with the separate checks, which returned 0 for missing/null and 0 for empty strings. The combined result is therefore not treated as verified.
+The largest basket, O00771, was retained after checking the five line amounts. ₹2,216 + ₹987 + ₹600 + ₹106 + ₹22 = ₹3,931. Four packs of rice explain most of the value. [See the linked records](sample_documents.md).
 
-The checks above do not yet establish:
-- BSON type consistency for every field.
-- Whether delivery times that are present are numeric and within an acceptable range.
-- Duplicate identifiers in the `customers` and `products` collections.
-- Whether every numeric field is stored using the intended BSON numeric type.
-
-The dataset should not be described as entirely clean. The confirmed delivery-time issue is documented for further handling.
+The [generator](../scripts/01_generate_raw.py) and [cleaner](../scripts/02_clean_validate.py) reproduced every record in all six files with Python 3.13 and seed 42. The [runner](../scripts/run_all.py) repeats the comparison, including item order and dates.

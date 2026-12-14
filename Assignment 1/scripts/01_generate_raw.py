@@ -1,9 +1,10 @@
 """Generate a SYNTHETIC quick-commerce dataset (dark store in Gurugram) with deliberately injected quality problems.
-Seeded (default 42; pass another seed as argument) so anyone re-running with the same seed and Python 3.9+ gets byte-identical output. NOT real observations."""
+Seeded (default 42; pass another seed as argument) tested with Python 3.13. NOT real observations."""
 import json, random, datetime as dt, os, sys
 SEED = int(sys.argv[1]) if len(sys.argv) > 1 else 42
 random.seed(SEED)
 OUT = os.path.join(os.path.dirname(__file__), "..", "data")
+os.makedirs(OUT, exist_ok=True)
 CATS = {"Dairy": ["Milk 500ml", "Curd 400g", "Paneer 200g", "Butter 100g", "Cheese slices"],
         "Snacks": ["Chips 52g", "Namkeen 200g", "Biscuits 150g", "Popcorn 90g", "Cookies 120g"],
         "Beverages": ["Cola 750ml", "Orange juice 1L", "Cold coffee 200ml", "Energy drink 250ml", "Iced tea 500ml"],
