@@ -1,0 +1,27 @@
+year,month,carrier,airport,arr_flights,arr_cancelled,arr_delay,late_aircraft_delay,reason
+2021,1,YV,MOB,,,,,missing numeric
+2021,2,AA,LIH,2,2,0,0,missing numeric
+2021,2,DL,CAE,,,,,missing numeric
+2021,3,F9,STL,87,3,559,179,component mismatch
+2021,3,YV,DAY,,,,,missing numeric
+2021,3,YX,MDT,,,,,missing numeric
+2021,3,YX,TUL,,,,,missing numeric
+2021,4,AA,CVG,,,,,missing numeric
+2021,7,OO,JAX,,,,,missing numeric
+2021,7,YX,CHA,,,,,missing numeric
+2021,7,YX,ICT,,,,,missing numeric
+2021,7,YX,LIT,,,,,missing numeric
+2021,7,YX,PIA,,,,,missing numeric
+2021,8,UA,ABQ,,,,,missing numeric
+2021,8,YV,LIT,,,,,missing numeric
+2021,8,YX,CID,,,,,missing numeric
+2021,8,YX,LNK,,,,,missing numeric
+2021,8,YX,MLI,,,,,missing numeric
+2021,9,OO,BGR,,,,,missing numeric
+2021,9,OO,TYR,1,1,0,0,missing numeric
+2021,10,F9,LAX,,,,,missing numeric
+2021,10,OO,ABI,,,,,missing numeric
+2021,10,OO,CYS,2,2,0,0,missing numeric
+2021,10,OO,TYR,,,,,missing numeric
+2021,12,MQ,MFE,,,,,missing numeric
+2021,12,YV,BRO,,,,,missing numeric

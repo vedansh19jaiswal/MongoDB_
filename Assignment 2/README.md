@@ -1,22 +1,71 @@
-# BDMA Assignment 2 — Two Business Problems, Analysed With Queries
+# US airline reliability and delay recovery | BDMA Assignment 2
 
-## Dataset
-US Bureau of Transportation Statistics (BTS), Reporting Carrier On-Time Performance.
+**January–December 2021** · 17 reporting carriers · 371 destination airports · 5,995,305 scheduled flights
 
-**Proposed study period:** January–June 2025. This period is provisional until the source files and coverage are checked.
+A travel buyer reviewing cancellation exposure should start with **Allegiant Air (G4)**. A network team investigating delay propagation should start with **Dallas/Fort Worth (DFW)**. The first decision depends on risk per scheduled flight. The second depends on the total time affected.
 
-**Official source:** https://www.transtats.bts.gov/DL_SelectFields.aspx?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ
+[Five screenshots](screenshots/Query-Screenshots.pdf) · [Runnable mongosh script](queries/analysis.js) · [All pipelines and Atlas results](outputs/runs.json) · [Data dictionary and cleaning log](documentation/validation.md)
 
-## Business problems
-1. Airline operational reliability: compare carrier delay and cancellation performance using clearly defined denominators.
-2. Airport and route performance: identify origin–destination routes with material disruption, subject to adequate flight volume.
+## 1. Which carrier warrants a cancellation review?
 
-## Workflow
-1. Download and document the original BTS source files and applicable terms.
-2. Inspect fields, record meaning, period, coverage, types, missing values, duplicates and plausibility.
-3. Preserve raw data and create reproducible cleaned data with a cleaning log.
-4. Load the cleaned records into MongoDB.
-5. Run and save the aggregation queries and actual outputs.
-6. Reconcile query totals with the cleaned source and document limitations.
+The corporate travel procurement manager needs to decide which supplier to review before renewing travel agreements. The population is 2021 domestic schedules represented in the cleaned reporting data. The fields are year, month, carrier, arr_cancelled and arr_flights.
 
-No results or cleaning issues will be assumed in advance. The study period and final questions may be adjusted based on the actual downloaded data and quality checks.
+[Carrier pipeline and all qualifying results](outputs/carriers.md) · [Sensitivity check](outputs/checks.md)
+
+| Carrier | Scheduled flights | Cancelled | Cancellation rate |
+|---|---:|---:|---:|
+| Allegiant Air (G4) | 115,881 | 3,829 | 3.304% |
+| Mesa Airlines (YV) | 159,809 | 4,818 | 3.015% |
+| Spirit Airlines (NK) | 191,361 | 5,661 | 2.958% |
+| All carriers before the volume filter | 5,995,305 | 103,052 | 1.719% |
+
+First select the year and validated rows. Group by carrier and sum flights and cancellations across airports and months. Apply the volume floor **after** grouping so small stations still count. Compute 100 × total cancellations / total scheduled flights, sort descending at full precision, break ties by code and round for display. A simple average of monthly percentages would give a tiny station the same weight as a hub. Cancellations are already included in scheduled volume.
+
+The 100,000-flight floor defines a large supplier, about 274 flights a day. At that volume another 100 cancellations change the rate by at most 0.10 percentage points for a fixed schedule. It retains 16 of 17 carriers and 5,934,763 schedules (98.99%). Halving the floor admits the remaining carrier and leaves the top three unchanged. This is a business screen, not a test of statistical significance.
+
+**Decision.** G4 recorded about 33 cancellations per 1,000 schedules versus 17 across the network. Review its rebooking guarantees and compare backup options on frequently purchased routes. Southwest (WN) had more cancellations in absolute terms (23,505) but a lower rate (2.208%). A buyer choosing an individual flight should distinguish those two measures.
+
+**Limit.** The buyer’s route mix, fares, seat availability and cancellation reasons are unknown. The ranking cannot establish whether switching suppliers would improve outcomes. Refresh with current, matched routes before changing contracts.
+
+## 2. Where should a network team investigate cascading delays?
+
+The network operations director needs to select one destination for a review of aircraft rotations and turnaround buffers. The population is all 371 destinations in the same cleaned year. Fields are year, month, airport, late_aircraft_delay and arr_delay, with arr_flights for scale.
+
+[Airport pipeline and results](outputs/airports.md)
+
+| Destination | Scheduled flights | Late-aircraft minutes | All delay minutes |
+|---|---:|---:|---:|
+| Dallas/Fort Worth (DFW) | 280,342 | 1,657,163 | 4,318,176 |
+| Chicago O’Hare (ORD) | 240,928 | 1,047,877 | 3,171,615 |
+| Denver (DEN) | 261,236 | 933,737 | 3,249,621 |
+| Phoenix (PHX) | 160,618 | 776,391 | 1,786,279 |
+| Atlanta (ATL) | 313,292 | 749,736 | 2,387,961 |
+
+After validation, group by destination across all months and airlines. Sum minutes attributed to a previous late aircraft arrival, sort largest first with airport code as the tie-breaker, then limit to five. Limiting earlier would discard part of each airport’s workload. This ranking uses **absolute minutes**, so it needs no rate denominator or volume floor. For context, DFW accounts for 1,657,163 / 23,479,741 = 7.06% of network late-aircraft minutes. Within DFW the same numerator divided by 4,318,176 total delay minutes gives 38.38%.
+
+**Decision.** DFW exceeded ORD by 609,286 minutes. Atlanta had more scheduled flights than DFW yet less than half its late-aircraft minutes. Begin with a DFW rotation review, trace previous legs using recent aircraft-level logs and pilot a buffer on recurring problem rotations. Track minutes per scheduled flight and any loss of capacity against comparable rotations.
+
+**Limit.** Destination attribution does not locate the original disruption. The data cannot identify an aircraft, origin, time of day, passenger cost or recoverable minutes. High volume can raise absolute totals. No savings or causal effect is assumed.
+
+## Verification
+
+[Direct cleaned totals](outputs/source.md) · [Independent regrouping](outputs/checks.md)
+
+| Calculation | Rows | Scheduled | Cancelled | Diverted | Late ≥15 min | Delay min | Late-aircraft min |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Direct sum | 19,928 | 5,995,305 | 103,052 | 14,117 | 1,010,315 | 66,612,752 | 23,479,741 |
+| 17 carriers | 19,928 | 5,995,305 | 103,052 | 14,117 | 1,010,315 | 66,612,752 | 23,479,741 |
+| 371 airports | 19,928 | 5,995,305 | 103,052 | 14,117 | 1,010,315 | 66,612,752 | 23,479,741 |
+| 12 months | 19,928 | 5,995,305 | 103,052 | 14,117 | 1,010,315 | 66,612,752 | 23,479,741 |
+
+The source query sums cleaned documents once. Three separate branches group and re-sum before any ranking filters. Every difference is zero. The carrier table excludes 60,542 schedules and 264 cancellations. The five airports account for 5,164,904 late-aircraft minutes, leaving 18,314,837 elsewhere. This tests aggregation consistency within Atlas. It cannot detect omissions in the original import.
+
+## Reproduce
+
+The input is the existing Atlas collection **airline_analysis.airline_delay_monthly**. Assignment 1 used RetailKart. The provisional 2025 route study was replaced because the extract ends in May 2022 and has only destination codes. Calendar 2021 is the latest complete year and includes unusual pandemic-era operating conditions.
+
+1. Use the existing collection or follow the [fresh import instructions](documentation/validation.md). Keep credentials outside the repository.
+2. In a connected mongosh session opened from the Assignment 2 folder, run `load("queries/analysis.js")`. The script is read-only. Run the complete script in order. It defines the shared filter, profiles coverage, audits and lists exclusions, checks the retained rows, sums the source, answers both questions and reconciles the totals.
+3. Compare labelled outputs with [runs.json](outputs/runs.json). Unsorted groups and sets may appear in a different order. An empty array from the post-cleaning failure query means zero failures. The [PDF](screenshots/Query-Screenshots.pdf) contains browser screenshots of the GitHub transcripts of actual Atlas results. The first page defines the shared variables.
+
+**AI disclosure.** OpenAI Codex assisted with query design and execution in Atlas, validation, interpretation, writing, screenshots and repository preparation.
