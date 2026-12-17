@@ -4,7 +4,7 @@
 
 This synthetic quick-commerce exercise checks whether each order can be traced to a customer and its products, and whether the basket total can be reconstructed from individual lines. The cleaned dataset contains **200 customers, 40 products and 1,485 orders**.
 
-[Data dictionary](documentation/data_dictionary.md) · [Relationships](documentation/relationships.md) · [Linked sample documents](documentation/sample_documents.md) · [Cleaning log](documentation/cleaning_validation_log.md) · [Compass stage previews](screenshots/Screenshots.docx) · [Five query and result captures](screenshots/Query-Screenshots.pdf) · [Screenshot queries](queries/screenshot_checks.js)
+[Data dictionary](documentation/data_dictionary.md) · [Relationships](documentation/relationships.md) · [Linked sample documents](documentation/sample_documents.md) · [Cleaning log](documentation/cleaning_validation_log.md) · [Compass stage previews](screenshots/MongoDB-Data-Validation.docx) · [Five query and result captures](screenshots/Query-Screenshots.pdf) · [Screenshot queries](queries/screenshot_checks.js)
 
 ## Source and generation
 

@@ -1,6 +1,6 @@
 # MongoDB validation outputs — RetailKart
 
-The [validation queries](../queries/02_data_validation.js) were rerun in mongosh on the cleaned local collections. Empty result sets mean zero matches. The [Compass previews](../screenshots/Screenshots.docx) illustrate selected stages. Page 2 of the [query captures](../screenshots/Query-Screenshots.pdf) shows full counts for names and reference IDs.
+The [validation queries](../queries/02_data_validation.js) were rerun in mongosh on the cleaned local collections. Empty result sets mean zero matches. The [Compass previews](../screenshots/MongoDB-Data-Validation.docx) illustrate selected stages. Page 2 of the [query captures](../screenshots/Query-Screenshots.pdf) shows full counts for names and reference IDs.
 
 | Check | Collection | Actual result |
 |---|---|---:|
