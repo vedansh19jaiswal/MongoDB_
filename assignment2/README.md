@@ -4,7 +4,7 @@
 
 A travel buyer reviewing cancellation exposure should start with **Allegiant Air (G4)**. A network team investigating delay propagation should start with **Dallas/Fort Worth (DFW)**. The first decision depends on risk per scheduled flight. The second depends on the total time affected.
 
-[Five screenshots](screenshots/Query-Screenshots.pdf) · [Runnable mongosh script](queries/analysis.js) · [All pipelines and Atlas results](outputs/runs.json) · [Data dictionary and cleaning log](documentation/validation.md)
+[Two additional checks](screenshots/Additional-Checks.pdf) · [Five analysis screenshots](screenshots/Query-Screenshots.pdf) · [Runnable mongosh script](queries/analysis.js) · [All pipelines and Atlas results](outputs/runs.json) · [Data dictionary and cleaning log](documentation/validation.md)
 
 ## 1. Which carrier warrants a cancellation review?
 
@@ -81,5 +81,12 @@ The input is the existing Atlas collection **airline_analysis.airline_delay_mont
 1. Use the existing collection or follow the [fresh import instructions](documentation/validation.md). Keep credentials outside the repository.
 2. In a connected mongosh session opened from the assignment2 folder, run `load("queries/analysis.js")`. The script is read-only. Run the complete script in order. It defines the shared filter, profiles coverage, audits and lists exclusions, checks the retained rows, sums the source, answers both questions and reconciles the totals.
 3. Compare labelled outputs with [runs.json](outputs/runs.json). Unsorted groups and sets may appear in a different order. An empty array from the post-cleaning failure query means zero failures. The [PDF](screenshots/Query-Screenshots.pdf) contains five original MongoDB Compass window captures. The queries ran in the local Dbms-K shell on a copy of the 19,954 Atlas records for 2021, restricted to the fields needed for these checks. The first page defines the shared variables. The carrier screenshot shows the top five. The full ranking and Atlas results are linked above. [Commands shown in the screenshots](queries/compass-snips.js) can be run one block at a time in the airline_analysis shell.
+
+### Checking exclusions and ranking stability
+
+After the local cleaning step, run [threshold_checks.js](queries/threshold_checks.js) with `mongosh --quiet --file queries/threshold_checks.js`. The [two Compass captures](screenshots/Additional-Checks.pdf) use the saved 2021 extract.
+
+1. The 19,954 monthly records represent 5,995,397 scheduled flights. Removing 26 records excludes 92 schedules and leaves 19,928 records representing 5,995,305 schedules.
+2. Apply the minimum after adding each carrier's schedules across all months and airports. Lowering it from 100,000 to 50,000 expands coverage from 16 carriers (5,934,763 schedules) to 17 (5,995,305). The highest cancellation rates remain G4 (3.304%), YV (3.015%) and NK (2.958%). This checks sensitivity to the cutoff within 2021.
 
 **AI disclosure.** OpenAI Codex assisted with query design and execution in Atlas, validation, interpretation, writing, screenshots and repository preparation.

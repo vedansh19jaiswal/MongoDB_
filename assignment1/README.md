@@ -4,7 +4,7 @@
 
 This synthetic quick-commerce exercise checks whether each order can be traced to a customer and its products, and whether the basket total can be reconstructed from individual lines. The cleaned dataset contains **200 customers, 40 products and 1,485 orders**.
 
-[Data dictionary](documentation/data_dictionary.md) · [Relationships](documentation/relationships.md) · [Linked sample documents](documentation/sample_documents.md) · [Cleaning log](documentation/cleaning_validation_log.md) · [Compass screenshots](screenshots/Screenshots.docx)
+[Data dictionary](documentation/data_dictionary.md) · [Relationships](documentation/relationships.md) · [Linked sample documents](documentation/sample_documents.md) · [Cleaning log](documentation/cleaning_validation_log.md) · [Compass stage previews](screenshots/Screenshots.docx) · [Five query and result captures](screenshots/Query-Screenshots.pdf) · [Screenshot queries](queries/screenshot_checks.js)
 
 ## Source and generation
 
@@ -54,6 +54,16 @@ mongosh --quiet --file queries/compare.js
 The model suits order retrieval because the basket is small and the price belongs to the purchase. Keeping customer and catalogue records separate avoids duplicating their descriptions. The single raw staging document preserves repeated identifiers for this small exercise. For a larger feed, use separate staging documents with generated keys and a source order ID to avoid the BSON document size limit.
 
 Discarding damaged lines can reduce basket values, and replacing a zero price with catalogue price assumes there was no promotion. The generator supports that assumption here. Real records would need receipts or a discount ledger. No conclusion about actual Gurugram customers follows from these simulated orders.
+
+## Reading the query screenshots
+
+Run `mongosh --quiet --file queries/screenshot_checks.js` after cleaning. The five pages show the local Compass shell on RetailKart_A1_Review. The script prints each result explicitly for standalone use.
+
+1. Find C001 and rank the three largest delivered baskets.
+2. Count all three collections and test for missing, null or empty names and reference IDs. The separate validation queries check whether the IDs actually match.
+3. Count orders and null delivery times by status before expanding the items.
+4. Join O00771 to its customer and products and calculate each line in rupees.
+5. Group lines back into orders before summing the stored totals. This counts each basket once and checks for individual discrepancies even if they cancel out in the grand total.
 
 ## Results and interpretation
 

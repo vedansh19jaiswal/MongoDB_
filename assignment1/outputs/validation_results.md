@@ -1,6 +1,6 @@
 # MongoDB validation outputs — RetailKart
 
-These are the results reported after running the corresponding checks in MongoDB Compass. Empty result sets are recorded as **0 matching documents**.
+The [validation queries](../queries/02_data_validation.js) were rerun in mongosh on the cleaned local collections. Empty result sets mean zero matches. The [Compass previews](../screenshots/Screenshots.docx) illustrate selected stages. Page 2 of the [query captures](../screenshots/Query-Screenshots.pdf) shows full counts for names and reference IDs.
 
 | Check | Collection | Actual result |
 |---|---|---:|
